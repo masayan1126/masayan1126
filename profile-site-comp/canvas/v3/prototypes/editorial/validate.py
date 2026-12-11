@@ -100,9 +100,10 @@ def validate():
     assert docs[''].select_one('#personal-development a[href="https://github.com/masayan1126/chrome-extensions"]')
     assert not docs[''].select_one('#personal-development a[href="https://github.com/masayan1126"]')
     assert docs[''].select_one('#activities a[href="/membership/"]')
-    assert docs[''].select_one('#activities a[href="/youtube-monetization/"]')
-    assert len(docs[''].select('#activities .activity-highlights > li')) == 6
-    assert len(docs[''].select('#personal-development .activity-highlights > li')) == 1
+    assert docs[''].select_one('#personal-development a[href="/youtube-monetization/"]')
+    assert len(docs[''].select('main a[href="/youtube-monetization/"]')) == 1
+    assert len(docs[''].select('#activities .activity-highlights > li')) == 5
+    assert len(docs[''].select('#personal-development .activity-highlights > li')) == 2
     extension_links = docs[''].select('#personal-development .project-extension-links a')
     records = extension_records()
     assert len(extension_links) == len(records) == 5
