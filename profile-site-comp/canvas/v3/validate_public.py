@@ -99,9 +99,12 @@ def validate(site=ROOT / 'site'):
         for link in doc.select('a[href^="/contact"]'):
             if page != 'contact':
                 assert link.find_parent('header'), str(link)
-    assert docs[''].select_one('#activities a[href="/youtube-monetization/"]')
+    assert docs[''].select_one('#personal-development a[href="/youtube-monetization/"]')
+    assert len(docs[''].select('main a[href="/youtube-monetization/"]')) == 1
     tool = docs['youtube-monetization']
     assert tool.select_one('form#calculator[hidden]') and tool.select_one('#results[hidden]')
+    assert tool.select_one('#next .monetization-spinner[hidden][aria-hidden="true"]')
+    assert tool.select_one('#calculationStatus[role="status"]')
     assert tool.select_one('.monetization-nav a[aria-current="page"]')['href'] == '/youtube-monetization/'
     assert tool.select_one('script[src^="/youtube-monetization."][type="module"]')
     assert docs[''].select_one('.pr-video-plain')

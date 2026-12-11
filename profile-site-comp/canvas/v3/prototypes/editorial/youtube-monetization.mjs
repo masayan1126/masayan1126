@@ -2,6 +2,9 @@ import { calculate, requiredViewsPerVideo, targetHours, watchVariationPercent } 
 
 const byId = id => document.getElementById(id);
 const storageKey = 'studio.youtube-monetization.v1';
+// Show the feedback long enough to read even when the calculation finishes immediately.
+const calculationFeedbackMs = 800;
+let calculating = false;
 const format = (value, digits = 0) => Number.isFinite(value)
   ? value.toLocaleString('ja-JP', { maximumFractionDigits: digits }) : '—';
 
@@ -208,7 +211,7 @@ function refreshControls() {
   byId('actionLabel').textContent = nextLabel;
   byId('back').hidden = index === 0 || editingReview;
 }
-function showStep(step, focus = true) {
+function showStep(step, focus = true, baseline) {
   current = step;
   clearErrors();
   byId('results').hidden = true;
@@ -218,7 +221,7 @@ function showStep(step, focus = true) {
   byId('instruction').textContent = step.hint;
   byId('instruction').hidden = !step.hint;
   byId('baselinePanel').hidden = step.id !== 'baseline';
-  if (step.id === 'baseline') renderBaseline(calculate(calculationInputs('baseline')));
+  if (step.id === 'baseline') renderBaseline(baseline ?? calculate(calculationInputs('baseline')));
   for (const panel of byId('panels').children) panel.hidden = panel.id !== step.id+'Panel';
   byId('panels').hidden = !step.inputs.length;
   byId('review').hidden = step.id !== 'confirm';
@@ -235,12 +238,49 @@ byId('back').addEventListener('click',()=>{
   editingReview = false;
   if (previous) showStep(previous);
 });
-byId('calculator').addEventListener('submit', e=>{
+async function calculateWithFeedback(kind, label) {
+  const form = byId('calculator');
+  const submit = byId('next');
+  const controls = [...form.querySelectorAll('input,button:not(#next)')].filter(control => !control.disabled);
+  const inputs = calculationInputs(kind);
+  calculating = true;
+  form.setAttribute('aria-busy', 'true');
+  submit.setAttribute('aria-disabled', 'true');
+  if (controls.includes(document.activeElement)) submit.focus();
+  for (const control of controls) control.disabled = true;
+  byId('actionLabel').textContent = label;
+  byId('calculationSpinner').hidden = false;
+  byId('actionArrow').hidden = true;
+  byId('calculationStatus').textContent = label;
+  try {
+    const result = calculate(inputs);
+    await new Promise(resolve => setTimeout(resolve, calculationFeedbackMs));
+    return result;
+  } catch {
+    byId('calculationError').hidden = false;
+    byId('calculationError').textContent = '計算できませんでした。もう一度お試しください。';
+    return null;
+  } finally {
+    calculating = false;
+    for (const control of controls) control.disabled = false;
+    form.removeAttribute('aria-busy');
+    submit.removeAttribute('aria-disabled');
+    byId('calculationSpinner').hidden = true;
+    byId('actionArrow').hidden = false;
+    byId('calculationStatus').textContent = '';
+    refreshControls();
+  }
+}
+byId('calculator').addEventListener('submit', async e=>{
   e.preventDefault();
-  clearErrors(); refreshControls();
+  if (calculating) return;
+  clearErrors();
+  byId('calculationError').hidden = true;
+  refreshControls();
   if (current === confirmation) {
     for (const step of steps) if (!validate(step)) return;
-    const forecast = calculate(calculationInputs('forecast'));
+    const forecast = await calculateWithFeedback('forecast', '申請時期を試算中');
+    if (!forecast) return;
     persist(); renderResults(forecast);
     byId('inputIntro').hidden = true; byId('calculator').hidden = true; byId('results').hidden = false;
     byId('exportStatus').replaceChildren();
@@ -249,7 +289,11 @@ byId('calculator').addEventListener('submit', e=>{
   }
   if (!validate(current)) return;
   const next = editingReview ? steps.find(step=>step.id === 'baseline') : steps[steps.indexOf(current)+1];
-  editingReview = false; showStep(next);
+  const baseline = next.id === 'baseline'
+    ? await calculateWithFeedback('baseline', '再生回数を計算中')
+    : undefined;
+  if (baseline === null) return;
+  editingReview = false; showStep(next, true, baseline);
 });
 byId('revise').addEventListener('click',()=>showStep(confirmation));
 let methodWasOpen;

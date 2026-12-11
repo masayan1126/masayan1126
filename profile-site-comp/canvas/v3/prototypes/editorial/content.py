@@ -128,7 +128,6 @@ def youtube_audience_count(metric, label):
 def technical_activities():
     return activity_list([
         '<a id="youtube" href="https://www.youtube.com/@masayan-ai-hack" target="_blank" rel="noopener noreferrer">YouTube「まさやん【AIギルドch】」</a>でAI駆動開発・AIエージェント・動画制作の自動化を発信' + youtube_audience_count('subscribers', '登録者数'),
-        '<a href="/youtube-monetization/">YouTube広告収益化の試算ツール <span aria-hidden="true">→</span></a>',
         '<a id="membership" href="/membership/">YouTubeメンバーシップ</a>で限定投稿・動画を提供' + youtube_audience_count('members', 'メンバー数'),
         '<a href="https://x.com/masayan_ai_hack" target="_blank" rel="noopener noreferrer">X（@masayan_ai_hack）</a>',
         '<a href="https://www.instagram.com/miyabiya1126/" target="_blank" rel="noopener noreferrer">Instagram（@miyabiya1126）</a>',
@@ -157,7 +156,9 @@ def personal_projects():
     usage_label = f'<span class="extension-users"><span>ユーザー数：合計<strong>{total:,}人</strong></span><time datetime="{observed.isoformat()}">（{observed.year}年{observed.month}月{observed.day}日時点）</time></span>'
     return '<div class="project-extensions">' + activity_list([
         '<a id="tools" href="https://github.com/masayan1126/chrome-extensions" target="_blank" rel="noopener noreferrer">Chrome拡張機能を5本公開</a>' + usage_label,
-    ]) + extension_icon_links() + '</div>'
+    ]) + extension_icon_links() + '</div>' + activity_list([
+        '<a href="/youtube-monetization/">YouTube広告収益化の試算ツール <span aria-hidden="true">→</span></a>',
+    ])
 
 
 def ai_video_editing():

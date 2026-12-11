@@ -41,6 +41,16 @@ body.site-renewal.editorial.compact-local[data-page="youtube-monetization"] {mar
   background:#fff;color:var(--action-main-bg);font-size:14px;line-height:1.5;font-weight:700;
 }
 .monetization-page .monetization-primary {border-color:var(--action-main-bg);background:var(--action-main-bg);color:#fff}
+#next[aria-disabled="true"] {cursor:wait}
+.monetization-spinner {
+  width:1em;height:1em;flex:none;border:2px solid #fff;border-inline-end-color:transparent;
+  border-radius:50%;animation:monetization-spin .8s linear infinite;
+}
+@keyframes monetization-spin {to {transform:rotate(1turn)}}
+@media(prefers-reduced-motion:reduce) {
+  .monetization-spinner {animation:none}
+}
+.monetization-sr-only {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 #baselinePanel {display:grid;gap:var(--space-tight)}
 .monetization-target strong {font-size:24px;font-variant-numeric:tabular-nums}
 #review {margin:0}

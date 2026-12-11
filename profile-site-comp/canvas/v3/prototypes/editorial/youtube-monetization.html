@@ -33,10 +33,12 @@
       <dl id="review" hidden></dl>
       <div class="monetization-actions">
         <button class="monetization-button" type="button" id="back">戻る</button>
-        <button class="monetization-button monetization-primary" type="submit" id="next"><span id="actionLabel">次へ</span><span aria-hidden="true">→</span></button>
+        <button class="monetization-button monetization-primary" type="submit" id="next"><span class="monetization-spinner" id="calculationSpinner" aria-hidden="true" hidden></span><span id="actionLabel">次へ</span><span id="actionArrow" aria-hidden="true">→</span></button>
       </div>
+      <p id="calculationError" class="monetization-note" role="alert" hidden></p>
       <p id="storage" class="monetization-note"></p>
     </form>
+    <p id="calculationStatus" class="monetization-sr-only" role="status" aria-atomic="true"></p>
     <noscript><p>試算するには、ブラウザのJavaScriptを有効にしてください。</p></noscript>
     <section id="results" hidden aria-labelledby="resultTitle">
       <h2 id="resultTitle" tabindex="-1">広告収益化の申請時期の目安</h2>
