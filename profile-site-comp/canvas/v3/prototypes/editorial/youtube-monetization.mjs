@@ -115,91 +115,89 @@ function renderBaseline({posts, watch, views, annualViews}) {
   byId('baselineMath').textContent = `1回あたり平均${format(watch,5)}分視聴される場合、${format(targetHours)}時間には、365日間で計${format(annualViews)}回の再生が必要です。週${format(posts,3)}本の投稿に振り分け、1本あたりの目標を切り上げました。`;
 }
 let reportText = '';
-function renderResults({avd, posts, length, views, start, scenarios}) {
-  const table = byId('forecast');
-  table.replaceChildren();
-  const header = table.createTHead().insertRow();
-  for (const s of scenarios) {
-    const th = node('th',s.label,s.style);
-    th.scope = 'col'; th.id = 'case-' + s.style; header.append(th);
+function dateLabel(date) {
+  return date.getUTCFullYear() + '年' + (date.getUTCMonth() + 1) + '月';
+}
+
+function forecastCell(row, scenarioId, column, mobileTitle, mobileDetail, ...values) {
+  const cell = row.insertCell();
+  cell.setAttribute('role', 'cell');
+  cell.setAttribute('headers', scenarioId + ' ' + column);
+  const mobileLabel = node('span', mobileTitle, 'forecast-mobile-label');
+  mobileLabel.setAttribute('aria-hidden', 'true');
+  if (mobileDetail) mobileLabel.append(node('span', mobileDetail));
+  const content = node('div', null, 'forecast-value');
+  content.append(...values);
+  cell.append(mobileLabel, content);
+}
+
+function renderResults({avd, posts, length, views, scenarios}) {
+  const body = byId('forecastCases');
+  body.replaceChildren();
+  const displayOrder = ['base', 'high', 'low'];
+  const ordered = displayOrder.map(style => scenarios.find(s => s.style === style));
+  for (const scenario of ordered) {
+    const row = body.insertRow();
+    row.setAttribute('role', 'row');
+    if (scenario.style === 'base') row.className = 'forecast-base';
+    const heading = node('th', scenario.label);
+    heading.id = 'case-' + scenario.style;
+    heading.scope = 'row';
+    heading.setAttribute('role', 'rowheader');
+    row.append(heading);
+
+    const date = scenario.month;
+    const dateValue = node(date ? 'time' : 'strong', date ? dateLabel(date) : '未達', 'forecast-date-value');
+    if (date) dateValue.dateTime = date.toISOString().slice(0, 7);
+    forecastCell(row, heading.id, 'forecast-date', '申請時期', null, dateValue,
+      ...(date ? [node('small', scenario.day + '日目', 'forecast-elapsed')] : []));
+    forecastCell(row, heading.id, 'forecast-hours', '再生時間', '365日間',
+      node('strong', format(Math.floor(scenario.hours))), node('span', '時間', 'forecast-unit'));
+    forecastCell(row, heading.id, 'forecast-views', '再生目標', '1本あたり',
+      node('strong', format(scenario.minViews)), node('span', '回', 'forecast-unit'));
   }
-  const body = table.createTBody(), dates = body.insertRow();
-  dates.className = 'dates';
-  for (const s of scenarios) {
-    const cell = dates.insertCell();
-    cell.setAttribute('headers','case-' + s.style);
-    if (s.month) {
-      cell.append(node('span',s.month.getUTCFullYear()+'年','year'),
-        node('strong',s.month.getUTCMonth()+1+'月','month'),
-        node('small',s.day+'日目','elapsed'));
-    } else {
-      cell.append(node('strong','未達','unmet'));
-    }
-  }
-  const rows = [
-    {id:'hours',title:'365日間の再生時間',unit:'時間',read:s=>Math.floor(s.hours)},
-    {id:'minimum',title:'8,000時間に必要な再生回数（1本あたり）',unit:'回',read:s=>s.minViews}
-  ];
-  for (const row of rows) {
-    const th = node('th',row.title);
-    th.id = 'row-' + row.id; th.colSpan = scenarios.length;
-    const titleRow = body.insertRow(); titleRow.className = 'row-title'; titleRow.append(th);
-    const values = body.insertRow(); values.className = 'values ' + row.id + '-values';
-    for (const s of scenarios) {
-      const td = values.insertCell();
-      td.setAttribute('headers','case-' + s.style + ' ' + th.id);
-      td.append(node('b',format(row.read(s))),node('span',row.unit,'unit'));
-    }
-  }
-  const premise = `週${format(posts,3)}本の投稿を続け、1本平均${format(views)}回の再生を1年間維持できた場合`;
+  const premise = `週${format(posts,3)}本の投稿を続け、1本平均${format(views)}回の再生を1年間維持できた場合（目標${format(targetHours)}時間）`;
   byId('pacePremise').textContent = premise;
-  const shortfall = scenarios.find(s=>s.style === 'base' && !s.month) ?? scenarios.find(s=>!s.month);
-  const explanation = byId('shortfall');
-  explanation.hidden = !shortfall;
-  explanation.textContent = shortfall
-    ? `365日を過ぎた再生時間は集計から外れます。「${shortfall.label}」で達成するには、1本あたりあと${format(shortfall.minViews - views)}回の再生が必要です。`
-    : '';
-  const today = new Date(start);
-  const startLabel = `${today.getUTCFullYear()}年${today.getUTCMonth()+1}月${today.getUTCDate()}日`;
-  const timing = `今日（${startLabel}）からこのペースで再生された場合の目安です。目標の再生ペースに乗るまでの期間は含みません。`;
-  byId('paceStart').textContent = timing;
   let basis = `この投稿ペースと再生回数では、365日間に約${format(posts * views * 365 / 7)}回再生。有効な再生時間を0時間から積み上げ、日割りで計算します。ショート動画の視聴は含みません。`;
   if (scenarios.some(s=>s.beforeRuleStart)) basis += '基準の適用前に8,000時間に届く場合は、申請時期を2027年2月と表示します。';
   let watchNote = `平均視聴${format(avd,5)}分を基準に、楽観的は${watchVariationPercent}％長く、悲観的は${watchVariationPercent}％短く計算します。`;
   if (length != null) watchNote += `上限は動画の長さ（${format(length,5)}分）です。`;
   byId('resultBasis').textContent = basis;
   byId('watchNote').textContent = watchNote;
-  reportText = [byId('resultTitle').textContent,premise,timing,byId('eligibility').textContent,
-    ...scenarios.map(s=>{
-      const when = s.month ? s.month.getUTCFullYear()+'年'+(s.month.getUTCMonth()+1)+'月ごろ（'+s.day+'日目）' : '未達';
+  reportText = [byId('resultTitle').textContent,premise,byId('eligibility').textContent,
+    ...ordered.map(s=>{
+      const when = s.month ? dateLabel(s.month)+'ごろ（'+s.day+'日目）' : '未達';
       return `${s.label}　${when}／365日で${format(Math.floor(s.hours))}時間／目標には1本${format(s.minViews)}回以上`;
-    }),...(shortfall ? [byId('shortfall').textContent] : []),basis,watchNote].join('\n');
+    }),basis,watchNote].join('\n');
 }
 function renderReview() {
-  const review = byId('review');
+  const review = byId('reviewInputs');
   review.replaceChildren();
   for (const step of steps) {
     if (!step.inputs.length) continue;
-    const row = node('div',null,'review-row');
-    const group = node('dd');
-    row.append(node('dt',step.name));
-    for (const {id,unit} of step.inputs) {
-      const value = fields.get(id).value;
-      if (id === 'length' && !value) continue;
-      const prefix = id === 'length' ? '動画の長さ ' : id === 'avd' ? '平均 ' : '';
-      group.append(node('p',prefix + value + unit));
+    const group = node('div', null, 'review-group');
+    const values = node('dl', null, 'review-values');
+    for (const {id, label, unit} of step.inputs) {
+      const entry = node('div', null, 'review-entry');
+      const value = numeric(id);
+      const displayed = value == null ? '未入力' : format(value,20) + unit;
+      const amount = node('dd', null, value == null ? 'monetization-note' : null);
+      if (value == null) amount.textContent = displayed;
+      else amount.append(node('strong', displayed));
+      entry.append(node('dt', id === 'length' ? '動画の長さ' : label), amount);
+      values.append(entry);
     }
-    const edit = node('button','修正','edit');
-    edit.type = 'button'; edit.setAttribute('aria-label',step.name + 'を修正');
-    edit.addEventListener('click',()=>{ editingReview = true; showStep(step); });
-    group.append(edit); row.append(group); review.append(row);
+    const edit = node('button', '修正', 'edit');
+    edit.type = 'button';
+    edit.setAttribute('aria-label', step.name + 'を修正');
+    edit.addEventListener('click', () => { editingReview = true; showStep(step); });
+    group.append(values, edit);
+    review.append(group);
   }
-  const target = node('div',null,'review-row');
-  target.append(node('dt','動画1本の再生目標'),node('dd',format(requiredViewsPerVideo(numeric('posts'),numeric('avd'))) + '回'));
-  review.append(target);
+  byId('reviewTarget').textContent = format(requiredViewsPerVideo(numeric('posts'),numeric('avd')));
 }
 function refreshControls() {
-  byId('storage').textContent = storageOK ? '入力した数値は、このブラウザだけに保存します。' : 'このブラウザでは入力内容を保存できません。';
+  byId('storage').hidden = storageOK;
   const index = steps.indexOf(current);
   byId('position').textContent = (index+1) + ' / ' + steps.length;
   byId('progress').max = steps.length;
@@ -215,7 +213,8 @@ function showStep(step, focus = true, baseline) {
   current = step;
   clearErrors();
   byId('results').hidden = true;
-  byId('calculator').hidden = false; byId('inputIntro').hidden = false;
+  byId('calculator').hidden = false;
+  byId('inputIntro').hidden = step === confirmation;
   const heading = byId('question');
   heading.textContent = step.title;
   byId('instruction').textContent = step.hint;

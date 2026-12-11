@@ -105,6 +105,12 @@ def validate(site=ROOT / 'site'):
     assert tool.select_one('form#calculator[hidden]') and tool.select_one('#results[hidden]')
     assert tool.select_one('#next .monetization-spinner[hidden][aria-hidden="true"]')
     assert tool.select_one('#calculationStatus[role="status"]')
+    conditions = tool.select_one('.monetization-requirements')
+    assert ['1,000人以上', '8,000時間以上'] == [tag.get_text() for tag in conditions.select('strong')]
+    assert len(tool.select('#forecast thead th[scope="col"]')) == 4
+    assert tool.select_one('#review[hidden] #reviewInputs')
+    assert tool.select_one('#review .review-target #reviewTarget')
+    assert not tool.select('#paceStart, #shortfall')
     assert tool.select_one('.monetization-nav a[aria-current="page"]')['href'] == '/youtube-monetization/'
     assert tool.select_one('script[src^="/youtube-monetization."][type="module"]')
     assert docs[''].select_one('.pr-video-plain')

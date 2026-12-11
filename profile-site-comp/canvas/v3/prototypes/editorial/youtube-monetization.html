@@ -12,11 +12,15 @@
 <main id="main-content" class="focus-main monetization-page" tabindex="-1">
   <section class="editorial-shell focus-page-head">
     <h1>YouTube広告収益化の試算</h1>
-    <p>横動画の投稿本数と平均視聴時間から、1本に必要な再生回数と、再生時間の条件に届く時期を試算します。</p>
   </section>
   <div class="editorial-shell monetization-content">
     <div id="inputIntro">
-      <p class="monetization-note">2027年2月1日以降の新規申請が対象です。直近365日間の有効な再生時間<strong>8,000時間</strong>を目標にします。</p>
+      <h2>横動画の広告収益化条件</h2>
+      <p class="monetization-note"><time datetime="2027-02-01">2027年2月1日</time>以降の新規申請</p>
+      <ul class="monetization-requirements">
+        <li>チャンネル登録者 <strong>1,000人以上</strong></li>
+        <li>有効な公開動画の再生時間 <strong>8,000時間以上</strong>（直近365日間）</li>
+      </ul>
     </div>
     <form id="calculator" novalidate hidden aria-labelledby="question">
       <div class="monetization-progress">
@@ -30,23 +34,37 @@
         <p class="monetization-target"><strong id="baselineValue"></strong>回／本</p>
         <p id="baselineMath" class="monetization-note"></p>
       </div>
-      <dl id="review" hidden></dl>
+      <div id="review" hidden>
+        <div id="reviewInputs"></div>
+        <dl class="review-target">
+          <dt>1本に必要な再生回数</dt>
+          <dd><strong id="reviewTarget"></strong>回</dd>
+        </dl>
+      </div>
       <div class="monetization-actions">
         <button class="monetization-button" type="button" id="back">戻る</button>
         <button class="monetization-button monetization-primary" type="submit" id="next"><span class="monetization-spinner" id="calculationSpinner" aria-hidden="true" hidden></span><span id="actionLabel">次へ</span><span id="actionArrow" aria-hidden="true">→</span></button>
       </div>
       <p id="calculationError" class="monetization-note" role="alert" hidden></p>
-      <p id="storage" class="monetization-note"></p>
+      <p id="storage" class="monetization-note" hidden>このブラウザでは入力内容を保存できません。</p>
     </form>
     <p id="calculationStatus" class="monetization-sr-only" role="status" aria-atomic="true"></p>
     <noscript><p>試算するには、ブラウザのJavaScriptを有効にしてください。</p></noscript>
     <section id="results" hidden aria-labelledby="resultTitle">
       <h2 id="resultTitle" tabindex="-1">広告収益化の申請時期の目安</h2>
       <p id="pacePremise"></p>
-      <p id="paceStart" class="monetization-note"></p>
-      <table id="forecast" aria-label="想定別の到達時期と再生時間"></table>
-      <p id="shortfall" class="monetization-note" hidden></p>
-      <p id="eligibility" class="monetization-note">申請時に登録者が1,000人いる前提です。審査にかかる時間は含みません。</p>
+      <table id="forecast" role="table" aria-label="想定別の申請時期・再生時間・必要な再生回数">
+        <thead role="rowgroup">
+          <tr role="row">
+            <th id="forecast-case" scope="col" role="columnheader">視聴時間の想定</th>
+            <th id="forecast-date" scope="col" role="columnheader">申請時期</th>
+            <th id="forecast-hours" scope="col" role="columnheader">再生時間<span>（365日間）</span></th>
+            <th id="forecast-views" scope="col" role="columnheader">必要な再生回数<span>（1本あたり）</span></th>
+          </tr>
+        </thead>
+        <tbody id="forecastCases" role="rowgroup"></tbody>
+      </table>
+      <p id="eligibility" class="monetization-note">申請時に登録者が1,000人いる前提です。</p>
       <details class="monetization-method">
         <summary>計算の前提</summary>
         <p id="resultBasis" class="monetization-note"></p>
