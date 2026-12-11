@@ -22,8 +22,14 @@ HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parents[3]
 PUBLIC = PROJECT / 'canvas/v3/site'
 OUT = PROJECT / 'output/editorial-concept/site'
-PAGES = ['', 'profile', 'works', 'talks', 'membership', 'pricing', 'contact']
+PAGES = ['', 'profile', 'works', 'talks', 'membership', 'pricing', 'contact', 'youtube-monetization']
 SOURCE_PAGE = {}
+
+
+def page_source(source_root, page):
+    if page == 'youtube-monetization':
+        return (HERE / 'youtube-monetization.html').read_text()
+    return (source_root / SOURCE_PAGE.get(page, page) / 'index.html').read_text()
 
 
 def build(*, source_root=None, output_root=None, production=False):
@@ -34,7 +40,8 @@ def build(*, source_root=None, output_root=None, production=False):
     editorial_content.SOURCE_ROOT = PUBLIC
     OUT.mkdir(parents=True, exist_ok=True)
     sharing_images = copy_assets(OUT)
-    for name in ('editorial.css', 'editorial.mjs', 'compact.css', 'pricing-local.css', 'reading-progress.mjs'):
+    for name in ('editorial.css', 'editorial.mjs', 'compact.css', 'pricing-local.css', 'reading-progress.mjs',
+                 'youtube-monetization.css', 'youtube-monetization.mjs', 'youtube-monetization-model.mjs'):
         if name.endswith('.css'):
             (OUT / name).write_text(motion_only_css((HERE / name).read_text()))
         else:
@@ -62,6 +69,7 @@ def build(*, source_root=None, output_root=None, production=False):
     note_source = json.loads((HERE / 'icons/note/sources.json').read_text())
     assert hashlib.sha256(note_icon.read_bytes()).hexdigest() == note_source['sha256']
     shutil.copyfile(note_icon, asset_dir / 'note-icon.svg')
+    shutil.copyfile(HERE / 'assets/youtube-monetization-report.png', asset_dir / 'youtube-monetization-report.png')
     font_dir = HERE / 'assets/fonts/ibm-plex-sans-jp'
     font_manifest = json.loads((font_dir / 'manifest.json').read_text())
     for face in font_manifest['faces']:
@@ -102,8 +110,15 @@ def build(*, source_root=None, output_root=None, production=False):
     checks = []
     for page in PAGES:
         path = Path(page) / 'index.html'
-        original = (PUBLIC / SOURCE_PAGE.get(page, page) / 'index.html').read_text()
+        original = page_source(PUBLIC, page)
         soup = BeautifulSoup(original, 'html.parser')
+        if page == 'youtube-monetization':
+            # Inherit the site's base reset and skip-link styling, without the
+            # contact page's scripts or the shared analytics snippet.
+            base_doc = BeautifulSoup((PUBLIC / 'contact/index.html').read_text(), 'html.parser')
+            base_style = base_doc.select_one('link[href^="/site-assets/site."][rel="stylesheet"]')
+            assert base_style is not None
+            soup.head.append(base_style.extract())
         soup.body['class'] = list(dict.fromkeys(soup.body.get('class', []) + ['editorial', 'compact-local']))
         if page in SOURCE_PAGE:
             soup.body['data-page'] = page
@@ -169,6 +184,9 @@ def build(*, source_root=None, output_root=None, production=False):
         soup.head.append(soup.new_tag('link', attrs={'rel': 'stylesheet', 'href': '/typography.css'}))
         if page == 'pricing':
             soup.head.append(soup.new_tag('link', attrs={'rel': 'stylesheet', 'href': '/pricing-local.css'}))
+        if page == 'youtube-monetization':
+            soup.head.append(soup.new_tag('link', attrs={'rel': 'stylesheet', 'href': '/youtube-monetization.css'}))
+            soup.head.append(soup.new_tag('script', attrs={'type': 'module', 'src': '/youtube-monetization.mjs'}))
         soup.head.append(soup.new_tag('script', attrs={'type': 'module', 'src': '/editorial.mjs'}))
         apply_metadata(soup, page, sharing_images, production=production)
         result = refine_ui_copy(str(soup))
