@@ -7,10 +7,9 @@ import json
 import re
 import struct
 from PIL import Image, ImageChops
-from site_metadata import metadata, SITE_NAME, OWNER, ROLE, SOCIAL_PROFILES, ASSETS
+from site_metadata import metadata, SITE_NAME, OWNER, ROLE, SOCIAL_PROFILES, ASSETS, PAGES
 
 ROOT = Path(__file__).resolve().parent
-PAGES = ['', 'profile', 'works', 'talks', 'membership', 'pricing', 'contact']
 BASE = 'https://studio.msyn.me'
 
 
@@ -77,8 +76,11 @@ def validate(site=ROOT / 'site'):
         assert doc.select_one('link[rel="apple-touch-icon"]')['href'] == '/icons/apple-touch-icon.png', page
         assert doc.select_one('link[rel="manifest"]')['href'] == '/site.webmanifest', page
         assert not doc.select('meta[name="robots"][content*="noindex"]'), page
-        assert len(doc.select('script[src*="googletagmanager.com"]')) == 1, page
-        assert 'page_location:location.origin+location.pathname' in text
+        if page == 'youtube-monetization':
+            assert not doc.select('script[src^="http"],form[action]')
+        else:
+            assert len(doc.select('script[src*="googletagmanager.com"]')) == 1, page
+            assert 'page_location:location.origin+location.pathname' in text
         assert not any(value in text for value in ('/__preview/', 'data-editorial-preview', '127.0.0.1', '/__review/')), page
         for element in doc.select('a[href],script[src],img[src],link[rel="stylesheet"]'):
             ref = element.get('href') or element.get('src')
@@ -97,6 +99,11 @@ def validate(site=ROOT / 'site'):
         for link in doc.select('a[href^="/contact"]'):
             if page != 'contact':
                 assert link.find_parent('header'), str(link)
+    assert docs[''].select_one('#activities a[href="/youtube-monetization/"]')
+    tool = docs['youtube-monetization']
+    assert tool.select_one('form#calculator[hidden]') and tool.select_one('#results[hidden]')
+    assert tool.select_one('.monetization-nav a[aria-current="page"]')['href'] == '/youtube-monetization/'
+    assert tool.select_one('script[src^="/youtube-monetization."][type="module"]')
     assert docs[''].select_one('.pr-video-plain')
     assert len(docs[''].select('.talk-preview')) == 2
     assert [node['data-category'] for node in docs[''].select('.a-entry')] == ['activity', 'pr', 'development', 'video', 'talk', 'ai']

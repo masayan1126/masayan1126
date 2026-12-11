@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>YouTube広告収益化の試算</title>
+</head>
+<body class="site-renewal" data-page="youtube-monetization">
+<a class="skip-link" href="#main-content">本文へ移動</a>
+<div class="v3">
+<header class="v3-head"></header>
+<main id="main-content" class="focus-main monetization-page" tabindex="-1">
+  <section class="editorial-shell focus-page-head">
+    <h1>YouTube広告収益化の試算</h1>
+    <p>横動画の投稿本数と平均視聴時間から、1本に必要な再生回数と、再生時間の条件に届く時期を試算します。</p>
+  </section>
+  <div class="editorial-shell monetization-content">
+    <div id="inputIntro">
+      <p class="monetization-note">2027年2月1日以降の新規申請が対象です。直近365日間の有効な再生時間<strong>8,000時間</strong>を目標にします。</p>
+    </div>
+    <form id="calculator" novalidate hidden aria-labelledby="question">
+      <div class="monetization-progress">
+        <progress id="progress" aria-label="入力の進み具合" max="4" value="1"></progress>
+        <span id="position" aria-hidden="true"></span>
+      </div>
+      <h2 id="question" tabindex="-1"></h2>
+      <p id="instruction" class="monetization-note"></p>
+      <div id="panels"></div>
+      <div id="baselinePanel" hidden>
+        <p class="monetization-target"><strong id="baselineValue"></strong>回／本</p>
+        <p id="baselineMath" class="monetization-note"></p>
+      </div>
+      <dl id="review" hidden></dl>
+      <div class="monetization-actions">
+        <button class="monetization-button" type="button" id="back">戻る</button>
+        <button class="monetization-button monetization-primary" type="submit" id="next"><span id="actionLabel">次へ</span><span aria-hidden="true">→</span></button>
+      </div>
+      <p id="storage" class="monetization-note"></p>
+    </form>
+    <noscript><p>試算するには、ブラウザのJavaScriptを有効にしてください。</p></noscript>
+    <section id="results" hidden aria-labelledby="resultTitle">
+      <h2 id="resultTitle" tabindex="-1">広告収益化の申請時期の目安</h2>
+      <p id="pacePremise"></p>
+      <p id="paceStart" class="monetization-note"></p>
+      <table id="forecast" aria-label="想定別の到達時期と再生時間"></table>
+      <p id="shortfall" class="monetization-note" hidden></p>
+      <p id="eligibility" class="monetization-note">申請時に登録者が1,000人いる前提です。審査にかかる時間は含みません。</p>
+      <details class="monetization-method">
+        <summary>計算の前提</summary>
+        <p id="resultBasis" class="monetization-note"></p>
+        <p id="watchNote" class="monetization-note"></p>
+      </details>
+      <div class="monetization-actions monetization-exports">
+        <button class="monetization-button monetization-primary" type="button" id="revise">入力内容を見直す</button>
+        <button class="monetization-button" type="button" id="copy">結果をコピー</button>
+        <button class="monetization-button" type="button" id="print">印刷・PDF保存</button>
+      </div>
+      <div id="exportStatus" class="monetization-note" role="status"></div>
+    </section>
+    <p class="monetization-source"><a href="https://support.google.com/youtube/answer/12843009?hl=ja" target="_blank" rel="noopener noreferrer">YouTube公式の収益化条件を見る <span aria-hidden="true">↗</span></a></p>
+  </div>
+</main>
+<footer class="v3-footer"></footer>
+<nav class="monetization-nav" aria-label="サイト内の移動">
+  <div class="editorial-shell">
+    <a href="/"><img src="/favicon.svg" alt="" width="20" height="20">ホーム</a>
+    <a href="/youtube-monetization/" aria-current="page"><img src="/editorial-assets/youtube-monetization-report.png" alt="" width="20" height="20">収益化試算</a>
+  </div>
+</nav>
+</div>
+</body>
+</html>

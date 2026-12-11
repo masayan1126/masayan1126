@@ -1,6 +1,6 @@
 {
   "generator": "canvas/v3/build_og.py",
-  "input_sha256": "4da26bf89a0674bfcd0d969d980226c1e735915875380dff0f38d044ddfd9f78",
+  "input_sha256": "eeee245b910b182a17ec32a1c60f70f58c57c3a441c27ce876dbb3e7e43a162e",
   "mark_source": "prototypes/editorial/icons/miyabiya-mark.svg",
   "mark_sha256": "4b1062370c24768d7739cbdb01343f399ae3e3098bef3fa0039574d488bce942",
   "design": "C: text-free portrait OG and wide X composition",
@@ -29,6 +29,7 @@
     "400-efa065ddb0c601c3.woff2",
     "400-f9adfa377d6a7057.woff2",
     "700-1045f73e346744fa.woff2",
+    "700-13937c57e55940e3.woff2",
     "700-650086b780a14ed5.woff2",
     "700-8b167f0e96bc6861.woff2",
     "700-8e253385824bb2f5.woff2",
@@ -39,6 +40,7 @@
     "700-a8f4814116636bd9.woff2",
     "700-bbea59f31d17e330.woff2",
     "700-d17040f95e5404ec.woff2",
+    "700-da522caf88469d22.woff2",
     "700-da6f295668549fe5.woff2",
     "700-df5071a020816801.woff2",
     "700-f4d26a0f10bec522.woff2"
@@ -56,6 +58,7 @@
     "talks": [],
     "membership": [],
     "pricing": [],
+    "youtube-monetization": [],
     "contact": []
   },
   "visual_bounds": {
@@ -115,6 +118,17 @@
       }
     ],
     "pricing": [
+      {
+        "role": "avatar",
+        "bounds": [
+          344,
+          59,
+          856,
+          571
+        ]
+      }
+    ],
+    "youtube-monetization": [
       {
         "role": "avatar",
         "bounds": [
@@ -541,6 +555,74 @@
         ]
       }
     ],
+    "youtube-monetization": [
+      {
+        "text": "Miyabiya Studio",
+        "size": 80,
+        "weight": 700,
+        "bounds": [
+          432,
+          201,
+          1060.0,
+          281
+        ]
+      },
+      {
+        "text": "Masaya Nishigaki",
+        "size": 36,
+        "weight": 400,
+        "bounds": [
+          432,
+          300,
+          728.0,
+          336
+        ]
+      },
+      {
+        "text": "YouTube広告収益化の試算",
+        "size": 36,
+        "weight": 700,
+        "bounds": [
+          432,
+          375,
+          876.0,
+          410
+        ]
+      },
+      {
+        "text": "横動画1本に必要な再生回数",
+        "size": 36,
+        "weight": 400,
+        "bounds": [
+          432,
+          449,
+          887.0,
+          484
+        ]
+      },
+      {
+        "text": "再生時間の条件に届く時期",
+        "size": 36,
+        "weight": 400,
+        "bounds": [
+          432,
+          497,
+          864.0,
+          531
+        ]
+      },
+      {
+        "text": "studio.msyn.me",
+        "size": 28,
+        "weight": 400,
+        "bounds": [
+          432,
+          544,
+          644,
+          572
+        ]
+      }
+    ],
     "contact": [
       {
         "text": "Miyabiya Studio",
@@ -731,6 +813,26 @@
         ]
       }
     ],
+    "youtube-monetization": [
+      {
+        "role": "avatar",
+        "bounds": [
+          144,
+          172,
+          384,
+          412
+        ]
+      },
+      {
+        "role": "mark",
+        "bounds": [
+          432,
+          100,
+          488,
+          156
+        ]
+      }
+    ],
     "contact": [
       {
         "role": "avatar",
@@ -846,6 +948,22 @@
       "public_path": "/social/x-pricing.7251ce2e9918.png",
       "sha256": "7251ce2e99189c00387de28f91520a303306ad7693e2e77a004a53fc0f0ce717",
       "twitter_page": "pricing",
+      "width": 1200,
+      "height": 630
+    },
+    {
+      "file": "og-youtube-monetization.png",
+      "public_path": "/social/og-youtube-monetization.a181ee642448.png",
+      "sha256": "a181ee64244884e3d9c1e28a8473074c66206f39a9a23cb7ae66740081b65426",
+      "page": "youtube-monetization",
+      "width": 1200,
+      "height": 630
+    },
+    {
+      "file": "x-youtube-monetization.png",
+      "public_path": "/social/x-youtube-monetization.482898f1ff2d.png",
+      "sha256": "482898f1ff2d40b2dcf2835f7329b216a3bdc8a47be5c3c51b2916e90cfe2b4c",
+      "twitter_page": "youtube-monetization",
       "width": 1200,
       "height": 630
     },

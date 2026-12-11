@@ -128,6 +128,7 @@ def youtube_audience_count(metric, label):
 def technical_activities():
     return activity_list([
         '<a id="youtube" href="https://www.youtube.com/@masayan-ai-hack" target="_blank" rel="noopener noreferrer">YouTube「まさやん【AIギルドch】」</a>でAI駆動開発・AIエージェント・動画制作の自動化を発信' + youtube_audience_count('subscribers', '登録者数'),
+        '<a href="/youtube-monetization/">YouTube広告収益化の試算ツール <span aria-hidden="true">→</span></a>',
         '<a id="membership" href="/membership/">YouTubeメンバーシップ</a>で限定投稿・動画を提供' + youtube_audience_count('members', 'メンバー数'),
         '<a href="https://x.com/masayan_ai_hack" target="_blank" rel="noopener noreferrer">X（@masayan_ai_hack）</a>',
         '<a href="https://www.instagram.com/miyabiya1126/" target="_blank" rel="noopener noreferrer">Instagram（@miyabiya1126）</a>',
@@ -255,8 +256,8 @@ def contact(source):
 
 
 def page_content(page, source):
-    if page == 'pricing':
-        # Preserve every quote DOM contract, including historical link restoration.
+    if page in ('pricing', 'youtube-monetization'):
+        # Keep the page templates' interactive markup.
         return None
     body = home() if not page else globals()[page](source)
     classes = 'focus-main compact-home' if not page else 'focus-main'
