@@ -36,7 +36,9 @@
       "image": "canvas-whiteboard.png",
       "store_url": "https://chromewebstore.google.com/detail/canvas-whiteboard/fpekokphickomacboclmogcmjeffhmle",
       "source": "canvas-whiteboard/public/icon-128.png",
-      "sha256": "476220e4af8ef1b5fbddc68e385d30e64dca1928fdd5b8ba575182add58c858f"
+      "sha256": "476220e4af8ef1b5fbddc68e385d30e64dca1928fdd5b8ba575182add58c858f",
+      "listed": false,
+      "listing_checked_on": "2026-12-24"
     }
   ]
 }

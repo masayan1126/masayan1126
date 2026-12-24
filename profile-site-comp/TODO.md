@@ -1,5 +1,7 @@
 # Miyabiya Studio の進捗
 
+- 2026-12-24（公開前の検査済み）　YouTube Studioで登録者とメンバーの人数を確認しました。Chrome ウェブストアで確認できた4本のユーザー数は延べ206人です。Canvas Whiteboardの掲載ページが開けないため、公開中の一覧と集計から外し、開発実績の5本に含めました。全94件のテストに合格し、PCとスマホ幅で表示を確認しました。公開後に本番の人数と確認日を照合します。
+
 - 2026-12-11（公開・動作確認済み）：[YouTube広告収益化の試算](https://studio.msyn.me/youtube-monetization/)の冒頭に横動画の収益化条件を箇条書きで表示しました。確認画面では入力値と1本に必要な再生回数を分け、入力の修正ボタンを右にそろえました。結果表は「普通」「楽観的」「悲観的」の順に並べ、指定の補足3件と入力保存の案内を削除しました。[PR #95](https://github.com/masayan1126/masayan1126/pull/95)を統合し、Cloudflare Pages本番 `5a8d3a65` に公開しました。公開版のPC・320px・390pxで、トップからの移動、入力の修正と復元、計算中の表示、結果のコピーまで確認しました。根拠は `output/youtube-monetization/results-update/`。
 
 - 2026-12-11（公開・動作確認済み）：[広告収益化の試算ツール](https://studio.msyn.me/youtube-monetization/)へのリンクをトップの「個人開発」に移し、必要再生回数と申請時期の計算中にスピナーと状態を約0.8秒表示しました。[PR #93](https://github.com/masayan1126/masayan1126/pull/93)を統合し、Cloudflare Pages本番 `493efb31` に公開しました。PCと320px幅で、リンク、計算中の表示、二重操作の防止と結果を確認しました。
