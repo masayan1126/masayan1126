@@ -1,12 +1,11 @@
 {
-  "as_of": "2026-10-27",
-  "user_counts": [
-    32,
-    59,
-    82,
-    16,
-    20
-  ],
-  "source": "User-provided Chrome Web Store dashboard screenshot dated 2026-10-27 10:19:26",
-  "aggregation": "Sum of the five displayed extension user counts; not deduplicated across extensions"
+  "as_of": "2026-12-24",
+  "user_counts": {
+    "Article Date Detector": 84,
+    "Rich Markdown Preview": 67,
+    "Web Annotator": 37,
+    "Copy Tab Anything": 18
+  },
+  "source": "Public Chrome Web Store listings linked in extensions/manifest.json",
+  "aggregation": "Sum of user counts for listed extensions, without deduplication across extensions"
 }

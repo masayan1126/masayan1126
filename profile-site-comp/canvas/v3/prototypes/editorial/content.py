@@ -135,8 +135,9 @@ def technical_activities():
     ])
 
 
-def extension_records():
-    return json.loads((HERE / 'assets/extensions/manifest.json').read_text())['extensions']
+def extension_records(*, include_unlisted=False):
+    records = json.loads((HERE / 'assets/extensions/manifest.json').read_text())['extensions']
+    return [item for item in records if include_unlisted or item.get('listed', True)]
 
 
 def extension_icon_links():
@@ -152,10 +153,14 @@ def extension_icon_links():
 def personal_projects():
     usage = json.loads((HERE / 'assets/extension-user-counts.json').read_text())
     observed = date.fromisoformat(usage['as_of'])
-    total = sum(usage['user_counts'])
+    counts = usage['user_counts']
+    names = [item['name'] for item in extension_records()]
+    if len(names) != len(counts) or set(names) != counts.keys():
+        raise ValueError('Chrome拡張機能の公開一覧とユーザー数の集計対象が一致しません。')
+    total = sum(counts.values())
     usage_label = f'<span class="extension-users"><span>ユーザー数：合計<strong>{total:,}人</strong></span><time datetime="{observed.isoformat()}">（{observed.year}年{observed.month}月{observed.day}日時点）</time></span>'
     return '<div class="project-extensions">' + activity_list([
-        '<a id="tools" href="https://github.com/masayan1126/chrome-extensions" target="_blank" rel="noopener noreferrer">Chrome拡張機能を5本公開</a>' + usage_label,
+        f'<a id="tools" href="https://github.com/masayan1126/chrome-extensions" target="_blank" rel="noopener noreferrer">Chrome拡張機能を{len(names)}本公開中</a>' + usage_label,
     ]) + extension_icon_links() + '</div>' + activity_list([
         '<a href="/youtube-monetization/">YouTube広告収益化の試算ツール <span aria-hidden="true">→</span></a>',
     ])
@@ -221,8 +226,10 @@ def home():
 
 
 def works(source):
+    developed = len(extension_records(include_unlisted=True))
+    listed = len(extension_records())
     return intro('実績紹介', '勤務先でのAI導入と、個人で担当した制作・開発の実績です。') + section('AI開発フローのチーム導入', '''<p class="focus-kicker">勤務先での実績</p><p class="focus-result">AI駆動開発環境の構築により、企画からリリースまでの開発工数を約50〜75%削減 <small class="focus-note">（AI導入前比）</small></p>
-<dl class="focus-facts"><div><dt>担当業務</dt><dd>企画からリリースまでの開発工程にAIを導入しました。Issueを起点とした開発フローと、生成・評価を分担するAIの仕組みを整え、チームへ展開しました。</dd></div><div><dt>業務効率化の成果</dt><dd>商談用デモの準備などにかかる時間を、1件8〜12時間から20分へ短縮しました。月平均30件で、月230〜350時間の削減です。</dd></div></dl>''', 'work-case-0') + section('MCPサーバーの企画・開発', '''<p class="focus-result">社外クライアントと社内チームへ導入</p><dl class="focus-facts"><div><dt>担当業務</dt><dd>自社製品をAIから利用するMCPサーバーを、企画・要件定義から設計・実装、導入支援まで担当しました。</dd></div><div><dt>導入後の利用状況</dt><dd>作業手順をAIへ伝えるスキルも配布しました。勉強会2回で約20名へ共有し、約10名が実務で活用しています。</dd></div></dl>''', 'work-case-1') + section('製品PR・個人開発', '''<div class="focus-two-col"><article id="work-case-2"><h3>Notta Memo Proのタイアップ動画</h3><p>実機検証、構成・スライド、撮影・編集、サムネイル、公開とXでの告知を担当しました。</p>''' + link('制作動画を見る', '/#product-pr') + '''</article><article id="work-case-4"><h3>Chrome拡張機能を5本公開</h3><p>Markdownのプレビューやタブのコピーなど、日常の作業を効率化するツールを企画し、開発・公開しました。</p>''' + link('ソースコードを見る', 'https://github.com/masayan1126/chrome-extensions') + '''</article></div>''') + invitation()
+<dl class="focus-facts"><div><dt>担当業務</dt><dd>企画からリリースまでの開発工程にAIを導入しました。Issueを起点とした開発フローと、生成・評価を分担するAIの仕組みを整え、チームへ展開しました。</dd></div><div><dt>業務効率化の成果</dt><dd>商談用デモの準備などにかかる時間を、1件8〜12時間から20分へ短縮しました。月平均30件で、月230〜350時間の削減です。</dd></div></dl>''', 'work-case-0') + section('MCPサーバーの企画・開発', '''<p class="focus-result">社外クライアントと社内チームへ導入</p><dl class="focus-facts"><div><dt>担当業務</dt><dd>自社製品をAIから利用するMCPサーバーを、企画・要件定義から設計・実装、導入支援まで担当しました。</dd></div><div><dt>導入後の利用状況</dt><dd>作業手順をAIへ伝えるスキルも配布しました。勉強会2回で約20名へ共有し、約10名が実務で活用しています。</dd></div></dl>''', 'work-case-1') + section('製品PR・個人開発', '''<div class="focus-two-col"><article id="work-case-2"><h3>Notta Memo Proのタイアップ動画</h3><p>実機検証、構成・スライド、撮影・編集、サムネイル、公開とXでの告知を担当しました。</p>''' + link('制作動画を見る', '/#product-pr') + f'''</article><article id="work-case-4"><h3>Chrome拡張機能を{developed}本開発</h3><p>Markdownのプレビューやタブのコピーなど、日常の作業を効率化するツールを企画・開発しました。現在は{listed}本を公開しています。</p>''' + link('ソースコードを見る', 'https://github.com/masayan1126/chrome-extensions') + '''</article></div>''') + invitation()
 
 
 def profile(source):

@@ -104,9 +104,26 @@ def validate():
     assert len(docs[''].select('main a[href="/youtube-monetization/"]')) == 1
     assert len(docs[''].select('#activities .activity-highlights > li')) == 5
     assert len(docs[''].select('#personal-development .activity-highlights > li')) == 2
+    audience = json.loads((PROJECT / 'canvas/v3/youtube-audience.json').read_text())
+    for page, metrics in [('', ['subscribers', 'members']), ('membership', ['members'])]:
+        labels = docs[page].select('main .audience-count')
+        assert len(labels) == len(metrics)
+        for label, metric in zip(labels, metrics):
+            assert label.strong.get_text() == f"{audience[metric]['count']:,}人"
+            assert label.time['datetime'] == audience[metric]['as_of']
     extension_links = docs[''].select('#personal-development .project-extension-links a')
     records = extension_records()
-    assert len(extension_links) == len(records) == 5
+    assert len(extension_links) == len(records) > 0
+    assert docs[''].select_one('#tools').get_text() == f'Chrome拡張機能を{len(records)}本公開中'
+    usage = json.loads((Path(__file__).parent / 'assets/extension-user-counts.json').read_text())
+    counts = usage['user_counts']
+    assert all(type(count) is int and count >= 0 for count in counts.values())
+    users = docs[''].select_one('#personal-development .extension-users')
+    assert users.strong.get_text() == f'{sum(counts.values()):,}人'
+    assert users.time['datetime'] == usage['as_of']
+    works = docs['works'].select_one('#work-case-4')
+    assert works.h3.get_text() == f'Chrome拡張機能を{len(extension_records(include_unlisted=True))}本開発'
+    assert f'現在は{len(records)}本を公開' in works.p.get_text()
     for anchor, record in zip(extension_links, records):
         assert anchor['href'] == record['store_url']
         assert record['name'] in anchor['aria-label'] and anchor['title'] == record['name']
