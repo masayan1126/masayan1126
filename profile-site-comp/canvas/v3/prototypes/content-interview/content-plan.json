@@ -1,0 +1,1373 @@
+{
+  "schema_version": 1,
+  "title": "サイトに載せる情報の整理",
+  "status": "awaiting_confirmation",
+  "brief": {
+    "medium": "Miyabiya Studioのローカルサイト全7ページ",
+    "audience": "AI活用支援・製品PR・登壇の依頼を検討する担当者と、技術発信・個人開発に関心のある人。",
+    "goal": "AI活用支援、製品PR、登壇、技術発信、個人開発を優先して伝えます。",
+    "takeaway": "自己紹介に合わせた技術発信・PR・個人開発・AI動画編集・登壇の順に活動を確認できます。既存のAI活用支援も末尾に残します。",
+    "limits": "本人の4つの優先目的をもとに、既存のA案の見た目でローカルサイト全体を再構成します。"
+  },
+  "evidence": [
+    {
+      "id": "SITE-WEB",
+      "source": "2026-10-26のローカルサイト /works/・/#ai-adoption",
+      "summary": "Webサービス・MCPサーバーの開発実績と対応範囲を掲載しています。",
+      "status": "現行ページで確認"
+    },
+    {
+      "id": "SITE-AI",
+      "source": "2026-10-26のローカルサイト /works/・/#ai-adoption",
+      "summary": "AIツールの選定・開発フローの整備・チームへの定着支援を掲載しています。",
+      "status": "現行ページで確認"
+    },
+    {
+      "id": "SITE-CAREER",
+      "source": "2026-10-26のローカルサイト /profile/",
+      "summary": "職務経歴3件、技術・スキル、採用・業務委託の受付を掲載しています。",
+      "status": "現行ページで確認"
+    },
+    {
+      "id": "SITE-PR",
+      "source": "2026-10-26のローカルサイト /media/・/pricing/",
+      "summary": "PR動画の制作例、視聴者、料金、見積もりを掲載しています。",
+      "status": "現行ページで確認"
+    },
+    {
+      "id": "SITE-TALK",
+      "source": "2026-10-26のローカルサイト /talks/・/#ai-adoption",
+      "summary": "登壇実績と、登壇・社内勉強会に対応するテーマを掲載しています。",
+      "status": "現行ページで確認"
+    },
+    {
+      "id": "SITE-ACTIVITY",
+      "source": "2026-10-26のローカルサイト /#activities・/#personal-development・/membership/",
+      "summary": "YouTube・制作自動化・メンバーシップは技術発信、Chrome拡張機能とGitHubは個人開発として、トップに分けて掲載する。",
+      "status": "現行ページで確認"
+    },
+    {
+      "id": "OWNER-Q01",
+      "source": "2026-10-26 第1問への本人回答「B, D, E, F」",
+      "summary": "AI導入支援、製品PR・タイアップ、登壇・社内勉強会、技術発信・個人開発の4つを優先する。",
+      "status": "本人回答で確認・4つの間の順位は未確認"
+    },
+    {
+      "id": "OWNER-Q02",
+      "source": "2026-10-26 第2問への本人回答",
+      "summary": "B, D, E, F を重視してるので、その感じで全体をこうし直してみて",
+      "status": "4目的を重視した全体の組み直しを依頼"
+    },
+    {
+      "id": "OWNER-RESULT-COPY",
+      "source": "2026-10-26 本人の文言修正指示・build_sections.py:18-29",
+      "summary": "企画からリリースまでの開発工数を約50〜75%削減しました。 YouTube制作フローを自動化し、本編1本・ショート15本の作業時間を約90%削減しました（撮影を除く）。",
+      "status": "本人による開発範囲の更新・既存記録のYouTube制作時間を維持"
+    }
+  ],
+  "current_question": null,
+  "decisions": [
+    {
+      "topic": "問い合わせの入口",
+      "quote": "各ページの相談ボタンを外し、ヘッダーの「お問い合わせ」だけ残す（おすすめ）",
+      "summary": "本文の相談ボタンは置かず、ヘッダーへまとめます。",
+      "status": "本人の確定事項・再質問しない",
+      "source": "2026-10-26の本人回答"
+    },
+    {
+      "topic": "掲載内容の絞り込み",
+      "quote": "仕事の依頼や採用、成果につながるのに必要でのせる優先度が高いものだけに限定して。",
+      "summary": "仕事の依頼・採用・成果に必要な情報を厳選します。個別の優先度は未確定です。",
+      "status": "本人の方針",
+      "source": "このチャットの本人指示"
+    },
+    {
+      "topic": "Web開発とAI導入支援の区別",
+      "quote": "Web開発とAI導入支援をわけて",
+      "summary": "Web開発とAI導入支援を、独立した選択肢として扱います。",
+      "status": "分類の修正は確定（第1問の修正時）",
+      "source": "2026-10-26 第1問への本人回答"
+    },
+    {
+      "topic": "サイトで優先する成果",
+      "quote": "B, D, E, F",
+      "summary": "AI導入支援、製品PR・タイアップ、登壇・社内勉強会、技術発信・個人開発を優先します。4つの間の順位は未確定です。",
+      "status": "優先する4目的は確定・順位と掲載位置は未確定",
+      "source": "2026-10-26 第1問への本人回答",
+      "selected_options": [
+        {
+          "id": "B",
+          "label": "AI導入支援の仕事につなげる",
+          "value": "企業が、AIツールの選定や開発フローの整備、チームへの定着を相談できるようにします。",
+          "evidence_ids": [
+            "SITE-AI"
+          ]
+        },
+        {
+          "id": "D",
+          "label": "製品PR・タイアップの依頼につなげる",
+          "value": "企業の担当者が、制作例・視聴者・料金からPRを依頼するか判断できるようにします。",
+          "evidence_ids": [
+            "SITE-PR"
+          ]
+        },
+        {
+          "id": "E",
+          "label": "登壇・社内勉強会の依頼につなげる",
+          "value": "イベントや勉強会の担当者が、話せるテーマと登壇実績を確認できるようにします。",
+          "evidence_ids": [
+            "SITE-TALK"
+          ]
+        },
+        {
+          "id": "F",
+          "label": "技術発信・個人開発の活動を知ってもらう",
+          "value": "技術に関心のある人が、動画・GitHub・公開ツールを見つけて利用できるようにします。",
+          "evidence_ids": [
+            "SITE-ACTIVITY"
+          ]
+        }
+      ]
+    },
+    {
+      "topic": "4活動を軸にした全体の再構成",
+      "quote": "B, D, E, F を重視してるので、その感じで全体をこうし直してみて",
+      "summary": "AI導入支援・製品PR・登壇・技術発信／個人開発を中心に、質問を重ねる段階からローカル実装へ進みます。相互の順位は指定されていません。",
+      "status": "全体の組み直しは本人の指示・具体的な配置と並び順は編集案",
+      "source": "2026-10-26 第2問への本人回答"
+    },
+    {
+      "topic": "開発・YouTube制作の成果を掲載",
+      "quote": "企画からリリースまでの開発工数を・・・削減しました。YouTube制作フローを自動化し、・・・・",
+      "summary": "企画からリリースまでの開発工数を約50〜75%削減しました。 YouTube制作フローを自動化し、本編1本・ショート15本の作業時間を約90%削減しました（撮影を除く）。",
+      "status": "開発範囲は今回の本人指定。YouTubeの数値は既存の承認済み記録から採用。",
+      "source": "2026-10-26 本人の文言修正指示、canvas/v3/build_sections.py VIDEO_TIME_BREAKDOWN・VIDEO_TIME_TOTAL（2026-09-25承認）"
+    },
+    {
+      "topic": "トップの文言を短縮",
+      "quote": "しました。 とかではなく体言止めとかでできるだけ文字を減らして",
+      "summary": "トップの自己紹介と4活動の説明を体言止め中心へ短縮。実績の数値・対象本数・撮影除外の条件を維持。",
+      "status": "本人の表現指定を反映",
+      "source": "2026-10-26 本人の文言修正指示"
+    },
+    {
+      "topic": "支援メニューの名称",
+      "quote": "AI導入支援 ➡︎ AI活用支援",
+      "summary": "現在のメニュー・見出し・紹介文は「AI活用支援」に統一します。過去の本人回答と導入実績の記録は維持します。",
+      "status": "本人の指定を反映",
+      "source": "2026-10-26 本人の表記修正指示"
+    },
+    {
+      "topic": "製品PRをトップへ統合",
+      "quote": "制作例・料金を見る と遷移先のページをなくし、作成した動画を小さめのカードっぽくYouTube や SNS での製品PR・タイアップ にのせて",
+      "summary": "独立したPRページを外し、トップのPR欄に制作動画の小さなカードを配置します。主メニューもトップのPR欄へ移動します。見積もり機能は維持します。",
+      "status": "本人の指定を反映",
+      "source": "2026-10-26 本人の配置変更指示"
+    },
+    {
+      "topic": "トップの登壇イベント表示",
+      "quote": "登壇・社内勉強会はカード形式をやめて、ogp画像とリンクのみにして",
+      "summary": "登壇2件はイベントページのOGP画像と、通常の太さの「登壇テーマ：」付きリンクだけを横並びにします。登壇の詳細ページとPR動画カードは維持します。",
+      "followup_quotes": [
+        "イベントページのリンクがいい。リンク先のogp画像だというれしい",
+        "登壇テーマ：Claude Code と回す、YouTube運営のPDCA みたいにして",
+        "ボールドじゃないくていい"
+      ],
+      "status": "本人の最終指定を反映",
+      "source": "2026-10-26 本人の表示・リンク・文字の修正指示"
+    },
+    {
+      "topic": "技術発信・個人開発のトップ統合",
+      "quote": "技術発信・個人開発 も詳細ページをなくし、その内容を遷移もとに箇条書きで整理して",
+      "summary": "トップの同名欄へ4項目で統合。ヘッダー・関連リンクを /#activities に変更し、旧 /activities/ は転送だけにする。",
+      "status": "本人の確定事項・ローカル反映",
+      "source": "2026-10-26 本人指示"
+    },
+    {
+      "topic": "トップの自己紹介文",
+      "quote": "YouTubeでのAI関連の発信・PR・個人開発・AI動画編集・技術登壇などを中心に活動",
+      "summary": "トップの短い自己紹介を本人指定の文章へ差し替える。",
+      "status": "本人の確定事項・ローカル反映",
+      "source": "2026-10-26 本人指示"
+    },
+    {
+      "topic": "AI活用支援もトップへ統合",
+      "quote": "技術発信・個人開発とAI活用支援も同様にトップページにまとめて",
+      "summary": "AI活用支援の支援内容と実績をトップの5項目の箇条書きへ統合。その他の対応業務は同欄の開閉内へ保持し、YouTube制作の成果は技術発信欄の1か所へ集約。旧サービスページは転送のみ。",
+      "status": "本人の確定事項・ローカル反映",
+      "source": "2026-10-26 本人指示"
+    },
+    {
+      "topic": "2件目の登壇テーマ名",
+      "quote": "登壇テーマ：こういうのでいいんだよ。こういうので」精神でシンプルにAIを使いこなす",
+      "summary": "省略していた引用部分を登壇テーマ名へ戻し、開きかぎ括弧を補う。リンク先と通常の太さを維持する。",
+      "status": "本人の確定事項・ローカル反映",
+      "source": "2026-10-26 本人指示"
+    },
+    {
+      "topic": "お問い合わせページの見た目",
+      "quote": "お問合せページのスタイルもトップページに合わせて",
+      "summary": "白背景・共通幅・3段階の文字サイズ・黒い送信ボタンへ統一。フォームの囲みと内側余白を外し、フォームDOMと処理は維持する。",
+      "status": "本人の確定事項・ローカル反映",
+      "source": "2026-10-26 本人指示"
+    },
+    {
+      "topic": "ヘッダーの活動メニューを削除",
+      "quote": "結果的にお問合せ以外詳細ページが不要になったなら、これも削除で",
+      "summary": "指定画像のAI活用支援・製品PR・登壇と勉強会・発信と個人開発のナビを削除。屋号とお問い合わせだけの1段ヘッダーにする。",
+      "status": "本人の確定事項・ローカル反映",
+      "source": "2026-10-26 本人指示と添付画像"
+    },
+    {
+      "topic": "屋号のマークと文字サイズ",
+      "quote": "アイコンがありきたりなので改善して、テキストサイズを統一感を出しながら大きめにしたい",
+      "summary": "家アイコンを独自のMモノグラムへ変更。屋号は見出しと共通の18pxへ拡大し、既存24/18/14pxの3段階を維持。スマホではお問い合わせの矢印を省き、1段で収める。",
+      "status": "本人の改善指示をローカル反映",
+      "source": "2026-10-26 本人指示と添付画像"
+    },
+    {
+      "topic": "トップの名前とプロフィール画像の縮小",
+      "quote": "逆にここのテキストサイズは統一感を維持しながら小さくしたい。画像も合わせて。",
+      "summary": "指定画像の個人紹介を名前18px・肩書き14px・プロフィール画像40px・間隔12pxへ統一。名前は中サイズへ移し、H1の意味と透過画像データを維持する。",
+      "status": "本人の改善指示をローカル反映",
+      "source": "2026-10-26 本人指示と添付画像"
+    },
+    {
+      "topic": "技術発信と個人開発を別見出しへ分割",
+      "quote": "技術発信・個人開発 分けて",
+      "summary": "トップの技術発信はYouTube・制作自動化・メンバーシップの3項目、個人開発はChrome拡張機能・GitHubの2項目に分ける。トップ内に残し、プロフィールの活動リンクと旧URLも揃える。",
+      "status": "本人の確定事項・ローカル反映",
+      "source": "2026-10-26 本人指示"
+    },
+    {
+      "topic": "PR見積もり機能を維持",
+      "quote": "PR動画のお見積りシュミレーターと見積書作成機能は維持したい",
+      "summary": "料金シミュレーター・概算見積書・PDF保存・共有URL・選び直しを維持し、トップのPR欄に「料金を見積もる」から /pricing/ へ進む入口を置く。既存の料金・計算処理は変更しない。",
+      "status": "本人の確定事項・ローカル反映",
+      "source": "2026-10-26 本人指示"
+    },
+    {
+      "topic": "自己紹介と本文の順を統一",
+      "quote": "YouTubeでのAI関連の発信・PR・個人開発・AI動画編集・技術登壇などを中心に活動　と書いてる順にコンテンツの並び順も変えて。必要であればセクションの分割も。",
+      "summary": "技術発信→製品PR→個人開発→AI動画編集→登壇の順へ変更。YouTube制作の自動化実績と既存の動画編集の対応範囲をAI動画編集欄へまとめ、AI活用支援は末尾に維持する。実績の本数・時間・除外条件と旧アンカー、見積もり機能を保つ。",
+      "status": "本人の順序指定をローカル反映",
+      "source": "2026-10-27 本人指示"
+    },
+    {
+      "topic": "PR見積もりボタンの配置",
+      "quote": "このボタンの配置は流石にダサい",
+      "summary": "動画カードに直結した見積もりボタンを外し、PR見出し行の右端へ移動。スマホは見出し下・動画前へ配置し、カードと余白で分ける。リンク先と見積もり機能は維持する。",
+      "status": "本人の指摘に基づくローカル調整",
+      "source": "2026-10-27 本人の画像付き指摘"
+    },
+    {
+      "topic": "肩書きを変更",
+      "quote": "Web系のシニアエンジニア・テックリード",
+      "summary": "トップ・プロフィールの肩書きとトップのメタ説明を本人指定の表記へ統一する。",
+      "status": "本人指定をローカル反映",
+      "source": "2026-10-27 本人の文言指定"
+    },
+    {
+      "topic": "技術発信にXとInstagramを追加",
+      "quote": "技術発信　に Xとインスタも追加",
+      "summary": "YouTube、X（@masayan_ai_hack）、Instagram（@miyabiya1126）、メンバーシップの4項目で掲載する。リンク先は既存プロフィールに掲載している本人のアカウントを使う。",
+      "status": "本人指定をローカル反映",
+      "source": "2026-10-27 本人指示"
+    },
+    {
+      "topic": "PR見積もりをテキストリンクへ変更",
+      "quote": "YouTube や SNS での製品PR・タイアップ　の下にリンクでお見積りはこちら",
+      "summary": "黒いボタンを通常のテキストリンクに変更し、PC・スマホともPR見出し直下に「お見積りはこちら」を表示する。リンク先 /pricing/ と見積もり機能は維持する。",
+      "status": "本人指定をローカル反映",
+      "source": "2026-10-27 本人指示"
+    },
+    {
+      "topic": "メンバーシップの掲載順",
+      "quote": "YouTubeメンバーシップで限定投稿・動画を提供 は箇条書きの二個目にして",
+      "summary": "技術発信の箇条書きはYouTube紹介→YouTubeメンバーシップ→X→Instagramの順にする。文言・リンク先・デザインは維持する。",
+      "status": "本人指定をローカル反映",
+      "source": "2026-10-27 本人指示"
+    },
+    {
+      "topic": "自己紹介の下にSNSアイコンを追加",
+      "quote": "YouTubeでのAI関連の発信・PR・個人開発・AI動画編集・技術登壇などを中心に活動 の下にSNSやYouTubeなどのアイコンを横並びに表示して。アイコンはリンクで該当のsnsに遷移できるようにして",
+      "summary": "紹介文の直下にYouTube・X・Instagram・GitHubの4つのアイコンリンクを横並びに置く。既存の本人URLと無彩色デザインを使い、既存の活動紹介は維持する。",
+      "status": "本人指定をローカル反映",
+      "source": "2026-10-27 本人指示"
+    },
+    {
+      "topic": "登壇画像下のテーマ文字を縮小",
+      "quote": "ここのテキスト小さいサイズでいい。",
+      "summary": "画像付きで指定された登壇テーマのリンク文だけをPC・スマホとも12px・通常の太さ・行高1.6にする。本文・見出しの基本サイズ、OGP画像とイベントへのリンクは維持する。",
+      "status": "本人指定をローカル反映",
+      "source": "2026-10-27 本人の画像付き指示"
+    }
+  ],
+  "outline": [
+    {
+      "title": "トップ・共通ヘッダー",
+      "question": "どんな活動をしていて、どこで詳しく見られるか。",
+      "answer": "トップは自己紹介と同順の5活動にAI活用支援を加えた6つの見出しで整理します。ヘッダーは屋号とお問い合わせだけの1段構成を維持します。",
+      "evidence_ids": [
+        "OWNER-Q02"
+      ],
+      "takeaway": "活動の概要をトップで確認し、ヘッダーからお問い合わせへ進めます。",
+      "transition": "",
+      "budget": "要点を先に、根拠や条件を後に配置",
+      "visual": "A案の文章中心レイアウト・無彩色・3段階の文字サイズ"
+    },
+    {
+      "title": "トップの技術発信 /#activities",
+      "question": "動画や公開したツールをどこで見られるか。",
+      "answer": "YouTubeでの発信内容、YouTubeメンバーシップ、X、Instagramの順に4項目の箇条書きで表示します。制作自動化の実績はAI動画編集欄へ掲載します。",
+      "evidence_ids": [
+        "SITE-ACTIVITY",
+        "OWNER-Q02"
+      ],
+      "takeaway": "ページを移動せずに概要を確認し、動画・公開コードへ直接進めます。",
+      "transition": "",
+      "budget": "要点を先に、根拠や条件を後に配置",
+      "visual": "A案の文章中心レイアウト・無彩色・3段階の文字サイズ"
+    },
+    {
+      "title": "トップのPR動画 /#product-pr・見積もり /pricing/",
+      "question": "制作したPR動画をどこで見られるか。",
+      "answer": "トップに制作動画のカードを配置し、YouTubeで視聴できます。独立したPRページを削除し、見積もり機能は維持します。",
+      "evidence_ids": [
+        "SITE-PR",
+        "OWNER-Q02"
+      ],
+      "takeaway": "関心のある活動から必要な詳細へ進めます。",
+      "transition": "",
+      "budget": "要点を先に、根拠や条件を後に配置",
+      "visual": "A案の文章中心レイアウト・無彩色・3段階の文字サイズ"
+    },
+    {
+      "title": "トップの個人開発 /#personal-development",
+      "question": "個人で開発・公開したツールをどこで見られるか。",
+      "answer": "Chrome拡張機能5本とGitHubを2項目の箇条書きで表示します。",
+      "evidence_ids": [
+        "SITE-ACTIVITY",
+        "OWNER-Q02"
+      ],
+      "takeaway": "公開ツールとソースコードへ直接進めます。",
+      "transition": "",
+      "budget": "要点を先に、根拠や条件を後に配置",
+      "visual": "A案の文章中心レイアウト・無彩色・3段階の文字サイズ"
+    },
+    {
+      "title": "トップのAI動画編集 /#video-editing",
+      "question": "どんな動画編集に対応し、どのような実績があるか。",
+      "answer": "YouTube制作の自動化実績と、教育・ビジネス系の編集範囲を2項目の箇条書きで表示します。本数・工数・撮影除外と、高度な演出の対象外条件を維持します。",
+      "evidence_ids": [
+        "SITE-ACTIVITY",
+        "OWNER-Q02"
+      ],
+      "takeaway": "編集の実績と対応範囲を確認できます。",
+      "transition": "",
+      "budget": "要点を先に、根拠や条件を後に配置",
+      "visual": "A案の文章中心レイアウト・無彩色・3段階の文字サイズ"
+    },
+    {
+      "title": "登壇・社内勉強会 /talks/",
+      "question": "どんなテーマで、どんな形式を頼めるか。",
+      "answer": "テーマ・時間・オンライン／会場の対応を先に掲載し、実際の登壇記録とスライドを続けます。",
+      "evidence_ids": [
+        "SITE-TALK",
+        "OWNER-Q02"
+      ],
+      "takeaway": "関心のある活動から必要な詳細へ進めます。",
+      "transition": "",
+      "budget": "要点を先に、根拠や条件を後に配置",
+      "visual": "A案の文章中心レイアウト・無彩色・3段階の文字サイズ"
+    },
+    {
+      "title": "トップのAI活用支援 /#ai-adoption",
+      "question": "AIの導入をどこまで頼めるか。",
+      "answer": "ツールの選定・導入、開発フロー整備、チーム定着、勤務先の工数削減実績、MCPの担当範囲を箇条書きで表示します。Web開発は同欄で開いて確認できます。",
+      "evidence_ids": [
+        "SITE-AI",
+        "OWNER-Q02"
+      ],
+      "takeaway": "支援内容と実績の概要をトップで確認できます。",
+      "transition": "",
+      "budget": "要点を先に、根拠や条件を後に配置",
+      "visual": "A案の文章中心レイアウト・無彩色・3段階の文字サイズ"
+    },
+    {
+      "title": "実績・プロフィール",
+      "question": "活動の裏付けとなる経験を確認できるか。",
+      "answer": "AI導入とMCP開発の実績、職務経歴とスキルを維持。経歴の詳細は一部を折りたたみ、フッターから参照できます。",
+      "evidence_ids": [
+        "SITE-CAREER",
+        "OWNER-Q02"
+      ],
+      "takeaway": "関心のある活動から必要な詳細へ進めます。",
+      "transition": "",
+      "budget": "要点を先に、根拠や条件を後に配置",
+      "visual": "A案の文章中心レイアウト・無彩色・3段階の文字サイズ"
+    },
+    {
+      "title": "お問い合わせ /contact/",
+      "question": "依頼するには何を伝えればよいか。",
+      "answer": "AI導入・PR・登壇の依頼を受ける文言へ整理。入力項目と見積もり引き継ぎを維持し、入口はヘッダーに集約します。",
+      "evidence_ids": [
+        "OWNER-Q01",
+        "OWNER-Q02"
+      ],
+      "takeaway": "関心のある活動から必要な詳細へ進めます。",
+      "transition": "",
+      "budget": "要点を先に、根拠や条件を後に配置",
+      "visual": "A案の文章中心レイアウト・無彩色・3段階の文字サイズ"
+    }
+  ],
+  "exclusions": [
+    {
+      "topic": "Web開発・採用を主な入口にする配置",
+      "status": "今回の編集判断で詳細へ移動",
+      "reason": "優先する4活動を先に見せるため。Web開発の対応範囲と職務経歴、採用受付は既存の詳細ページに維持します。"
+    },
+    {
+      "topic": "トップの細かな実績一覧と絞り込み",
+      "status": "4活動の紹介へ置き換え",
+      "reason": "トップは活動全体を把握する場所にし、個別の成果や技術情報は詳細ページへまとめます。"
+    },
+    {
+      "topic": "PRページのメンバーシップ案内",
+      "status": "トップの技術発信欄へ移動",
+      "reason": "PR制作例と視聴者向けの案内を、トップの活動別に整理します。"
+    }
+  ],
+  "unresolved": [
+    "今回の配置・説明量をローカルの完成画面で本人が確認する。公開反映は今回の範囲外。"
+  ],
+  "confirmation": {
+    "quote": "",
+    "source": ""
+  },
+  "inventory": [
+    {
+      "id": "identity",
+      "label": "氏名・肩書き",
+      "current_locations": [
+        "トップ冒頭",
+        "プロフィール冒頭"
+      ],
+      "importance": "高",
+      "primary_page": "トップ",
+      "positions": [
+        "自己紹介"
+      ],
+      "decision_status": "4目的は本人の方針・具体的な配置は今回の編集案",
+      "proposed_locations": [
+        "トップ：自己紹介"
+      ]
+    },
+    {
+      "id": "introduction",
+      "label": "4活動を軸とした自己紹介",
+      "current_locations": [
+        "トップ冒頭"
+      ],
+      "importance": "高",
+      "primary_page": "トップ",
+      "positions": [
+        "自己紹介"
+      ],
+      "decision_status": "4目的は本人の方針・具体的な配置は今回の編集案",
+      "proposed_locations": [
+        "トップ：自己紹介"
+      ]
+    },
+    {
+      "id": "portrait",
+      "label": "プロフィールの画像",
+      "current_locations": [
+        "トップ冒頭",
+        "プロフィール上部"
+      ],
+      "importance": "補助",
+      "primary_page": "トップ・プロフィール",
+      "positions": [
+        "氏名の近く"
+      ],
+      "decision_status": "4目的は本人の方針・具体的な配置は今回の編集案",
+      "proposed_locations": [
+        "トップ・プロフィール：氏名の近く"
+      ]
+    },
+    {
+      "id": "studio",
+      "label": "Miyabiya Studioの屋号",
+      "current_locations": [
+        "ヘッダー",
+        "プロフィール冒頭"
+      ],
+      "importance": "補助",
+      "primary_page": "全ページ・プロフィール",
+      "positions": [
+        "ヘッダーとプロフィール"
+      ],
+      "decision_status": "4目的は本人の方針・具体的な配置は今回の編集案",
+      "proposed_locations": [
+        "全ページ・プロフィール：ヘッダーとプロフィール"
+      ]
+    },
+    {
+      "id": "ai-development",
+      "label": "企画からリリースまでの開発工数を約50〜75%削減",
+      "current_locations": [
+        "トップの活動一覧1番",
+        "実績1章"
+      ],
+      "importance": "高",
+      "primary_page": "実績紹介",
+      "positions": [
+        "冒頭・トップは要約"
+      ],
+      "decision_status": "4目的は本人の方針・具体的な配置は今回の編集案",
+      "proposed_locations": [
+        "実績紹介：冒頭・トップは要約"
+      ]
+    },
+    {
+      "id": "ai-sales",
+      "label": "商談用デモ準備の時間短縮",
+      "current_locations": [
+        "実績1章の後半"
+      ],
+      "importance": "補助",
+      "primary_page": "実績紹介",
+      "positions": [
+        "AI導入の詳細"
+      ],
+      "decision_status": "4目的は本人の方針・具体的な配置は今回の編集案",
+      "proposed_locations": [
+        "実績紹介：AI導入の詳細"
+      ]
+    },
+    {
+      "id": "mcp-development",
+      "label": "MCPサーバーの企画・開発・導入",
+      "current_locations": [
+        "トップの活動一覧2番",
+        "実績2章"
+      ],
+      "importance": "補助",
+      "primary_page": "実績紹介",
+      "positions": [
+        "AI導入の次"
+      ],
+      "decision_status": "4目的は本人の方針・具体的な配置は今回の編集案",
+      "proposed_locations": [
+        "実績紹介：AI導入の次"
+      ]
+    },
+    {
+      "id": "mcp-adoption",
+      "label": "MCPの社内展開・勉強会・活用状況",
+      "current_locations": [
+        "実績2章の後半"
+      ],
+      "importance": "補助",
+      "primary_page": "実績紹介",
+      "positions": [
+        "MCP詳細"
+      ],
+      "decision_status": "4目的は本人の方針・具体的な配置は今回の編集案",
+      "proposed_locations": [
+        "実績紹介：MCP詳細"
+      ]
+    },
+    {
+      "id": "chrome-tools",
+      "label": "Chrome拡張機能5本の公開",
+      "current_locations": [
+        "トップの活動一覧3番",
+        "実績3章"
+      ],
+      "importance": "高",
+      "primary_page": "トップ",
+      "positions": [
+        "個人開発の箇条書き"
+      ],
+      "decision_status": "2026-10-26 本人のトップ統合指示を反映",
+      "proposed_locations": [
+        "トップ：個人開発"
+      ]
+    },
+    {
+      "id": "notta-pr",
+      "label": "Notta Memo ProのPR動画制作",
+      "current_locations": [
+        "トップの活動一覧4番",
+        "実績3章",
+        "PRページ冒頭"
+      ],
+      "importance": "高",
+      "primary_page": "製品PR",
+      "positions": [
+        "冒頭"
+      ],
+      "decision_status": "4目的は本人の方針・具体的な配置は今回の編集案",
+      "proposed_locations": [
+        "製品PR：冒頭"
+      ]
+    },
+    {
+      "id": "current-position",
+      "label": "現在のテックリード業務",
+      "current_locations": [
+        "プロフィール冒頭"
+      ],
+      "importance": "補助",
+      "primary_page": "プロフィール",
+      "positions": [
+        "冒頭"
+      ],
+      "decision_status": "4目的は本人の方針・具体的な配置は今回の編集案",
+      "proposed_locations": [
+        "プロフィール：冒頭"
+      ]
+    },
+    {
+      "id": "career-current",
+      "label": "現職の担当業務・開発体制の整備",
+      "current_locations": [
+        "プロフィールの職務経歴1番"
+      ],
+      "importance": "補助",
+      "primary_page": "プロフィール",
+      "positions": [
+        "職務経歴・詳細は開閉"
+      ],
+      "decision_status": "4目的は本人の方針・具体的な配置は今回の編集案",
+      "proposed_locations": [
+        "プロフィール：職務経歴・詳細は開閉"
+      ]
+    },
+    {
+      "id": "recruiting-history",
+      "label": "エンジニアの面接・採用への関与",
+      "current_locations": [
+        "現職の説明末尾"
+      ],
+      "importance": "詳細",
+      "primary_page": "プロフィール",
+      "positions": [
+        "職務経歴の開閉内"
+      ],
+      "decision_status": "4目的は本人の方針・具体的な配置は今回の編集案",
+      "proposed_locations": [
+        "プロフィール：職務経歴の開閉内"
+      ]
+    },
+    {
+      "id": "career-frontend",
+      "label": "前職のフロントエンドリーダー経験",
+      "current_locations": [
+        "職務経歴2番"
+      ],
+      "importance": "詳細",
+      "primary_page": "プロフィール",
+      "positions": [
+        "職務経歴"
+      ],
+      "decision_status": "4目的は本人の方針・具体的な配置は今回の編集案",
+      "proposed_locations": [
+        "プロフィール：職務経歴"
+      ]
+    },
+    {
+      "id": "career-sier",
+      "label": "SIerでの営業・開発経験",
+      "current_locations": [
+        "職務経歴3番"
+      ],
+      "importance": "詳細",
+      "primary_page": "プロフィール",
+      "positions": [
+        "職務経歴"
+      ],
+      "decision_status": "4目的は本人の方針・具体的な配置は今回の編集案",
+      "proposed_locations": [
+        "プロフィール：職務経歴"
+      ]
+    },
+    {
+      "id": "skills-development",
+      "label": "開発言語・フレームワーク・経験年数",
+      "current_locations": [
+        "プロフィールの技術・スキル"
+      ],
+      "importance": "詳細",
+      "primary_page": "プロフィール",
+      "positions": [
+        "技術・スキル"
+      ],
+      "decision_status": "4目的は本人の方針・具体的な配置は今回の編集案",
+      "proposed_locations": [
+        "プロフィール：技術・スキル"
+      ]
+    },
+    {
+      "id": "skills-platform",
+      "label": "データベース・クラウド・運用技術",
+      "current_locations": [
+        "プロフィールの技術・スキル"
+      ],
+      "importance": "詳細",
+      "primary_page": "プロフィール",
+      "positions": [
+        "技術・スキル"
+      ],
+      "decision_status": "4目的は本人の方針・具体的な配置は今回の編集案",
+      "proposed_locations": [
+        "プロフィール：技術・スキル"
+      ]
+    },
+    {
+      "id": "skills-ai",
+      "label": "AI開発ツールとAI開発フローの経験",
+      "current_locations": [
+        "プロフィールの技術・スキル"
+      ],
+      "importance": "補助",
+      "primary_page": "プロフィール",
+      "positions": [
+        "技術・スキル"
+      ],
+      "decision_status": "4目的は本人の方針・具体的な配置は今回の編集案",
+      "proposed_locations": [
+        "プロフィール：技術・スキル"
+      ]
+    },
+    {
+      "id": "work-arrangement",
+      "label": "正社員・業務委託・技術顧問の受付",
+      "current_locations": [
+        "プロフィール末尾"
+      ],
+      "importance": "詳細",
+      "primary_page": "プロフィール",
+      "positions": [
+        "末尾"
+      ],
+      "decision_status": "4目的は本人の方針・具体的な配置は今回の編集案",
+      "proposed_locations": [
+        "プロフィール：末尾"
+      ]
+    },
+    {
+      "id": "service-development",
+      "label": "Web・MCP開発の対応範囲",
+      "current_locations": [
+        "サービス1章"
+      ],
+      "importance": "詳細",
+      "primary_page": "トップ",
+      "positions": [
+        "AI活用支援のその他の対応業務"
+      ],
+      "decision_status": "2026-10-26 本人のトップ統合指示を反映",
+      "proposed_locations": [
+        "トップ：AI活用支援のその他の対応業務"
+      ]
+    },
+    {
+      "id": "service-ai",
+      "label": "チームへのAI活用支援",
+      "current_locations": [
+        "サービス2章"
+      ],
+      "importance": "高",
+      "primary_page": "トップ",
+      "positions": [
+        "AI活用支援の箇条書き"
+      ],
+      "decision_status": "2026-10-26 本人のトップ統合指示を反映",
+      "proposed_locations": [
+        "トップ：AI活用支援の箇条書き"
+      ]
+    },
+    {
+      "id": "service-pr",
+      "label": "YouTube・ショート・Xでの製品紹介",
+      "current_locations": [
+        "サービス3章",
+        "PRページ"
+      ],
+      "importance": "高",
+      "primary_page": "製品PR",
+      "positions": [
+        "冒頭・トップから案内"
+      ],
+      "decision_status": "4目的は本人の方針・具体的な配置は今回の編集案",
+      "proposed_locations": [
+        "製品PR：冒頭・トップから案内"
+      ]
+    },
+    {
+      "id": "service-editing",
+      "label": "教育・ビジネス系の動画編集",
+      "current_locations": [
+        "トップのAI動画編集欄"
+      ],
+      "importance": "詳細",
+      "primary_page": "トップ",
+      "positions": [
+        "AI動画編集の箇条書き"
+      ],
+      "decision_status": "2026-10-27 本人の順序・分割指示を反映",
+      "proposed_locations": [
+        "トップ：AI動画編集"
+      ]
+    },
+    {
+      "id": "talk-records",
+      "label": "登壇実績・イベント・スライド",
+      "current_locations": [
+        "トップの活動一覧末尾",
+        "登壇ページ冒頭"
+      ],
+      "importance": "高",
+      "primary_page": "登壇・社内勉強会",
+      "positions": [
+        "テーマの次"
+      ],
+      "decision_status": "4目的は本人の方針・具体的な配置は今回の編集案",
+      "proposed_locations": [
+        "登壇・社内勉強会：テーマの次"
+      ]
+    },
+    {
+      "id": "talk-offer",
+      "label": "登壇テーマ・時間・対応形式",
+      "current_locations": [
+        "サービス4章",
+        "登壇ページ後半"
+      ],
+      "importance": "高",
+      "primary_page": "登壇・社内勉強会",
+      "positions": [
+        "冒頭"
+      ],
+      "decision_status": "4目的は本人の方針・具体的な配置は今回の編集案",
+      "proposed_locations": [
+        "登壇・社内勉強会：冒頭"
+      ]
+    },
+    {
+      "id": "channel-audience",
+      "label": "YouTubeチャンネルの視聴者",
+      "current_locations": [
+        "PRページ2章"
+      ],
+      "importance": "高",
+      "primary_page": "製品PR",
+      "positions": [
+        "制作例の次"
+      ],
+      "decision_status": "4目的は本人の方針・具体的な配置は今回の編集案",
+      "proposed_locations": [
+        "製品PR：制作例の次"
+      ]
+    },
+    {
+      "id": "channel-metrics",
+      "label": "YouTubeの登録者・再生数",
+      "current_locations": [
+        "PRページ2章"
+      ],
+      "importance": "補助",
+      "primary_page": "製品PR",
+      "positions": [
+        "視聴者の説明内"
+      ],
+      "decision_status": "4目的は本人の方針・具体的な配置は今回の編集案",
+      "proposed_locations": [
+        "製品PR：視聴者の説明内"
+      ]
+    },
+    {
+      "id": "pr-price-summary",
+      "label": "PR制作費の目安",
+      "current_locations": [
+        "PRページ3章"
+      ],
+      "importance": "高",
+      "primary_page": "製品PR",
+      "positions": [
+        "制作費"
+      ],
+      "decision_status": "4目的は本人の方針・具体的な配置は今回の編集案",
+      "proposed_locations": [
+        "製品PR：制作費"
+      ]
+    },
+    {
+      "id": "collaboration",
+      "label": "対談・共同企画の受付",
+      "current_locations": [
+        "PRページ末尾"
+      ],
+      "importance": "詳細",
+      "primary_page": "製品PR",
+      "positions": [
+        "今回は案内を省略・お問い合わせで対応"
+      ],
+      "decision_status": "4目的は本人の方針・具体的な配置は今回の編集案",
+      "proposed_locations": [
+        "製品PR：今回は案内を省略・お問い合わせで対応"
+      ]
+    },
+    {
+      "id": "membership",
+      "label": "メンバーシップの特典・料金",
+      "current_locations": [
+        "メンバーシップページ",
+        "PRページ末尾リンク"
+      ],
+      "importance": "補助",
+      "primary_page": "メンバーシップ",
+      "positions": [
+        "トップの技術発信から案内"
+      ],
+      "decision_status": "2026-10-26 本人のトップ統合指示を反映",
+      "proposed_locations": [
+        "トップ：技術発信の箇条書き→メンバーシップ詳細"
+      ]
+    },
+    {
+      "id": "estimate-selection",
+      "label": "PR形式・制作方法・オプションの選択",
+      "current_locations": [
+        "見積もりの質問前半"
+      ],
+      "importance": "高",
+      "primary_page": "見積もり",
+      "positions": [
+        "既存の質問"
+      ],
+      "decision_status": "4目的は本人の方針・具体的な配置は今回の編集案",
+      "proposed_locations": [
+        "見積もり：既存の質問"
+      ]
+    },
+    {
+      "id": "estimate-revisions",
+      "label": "軽微修正回数・自由入力の希望",
+      "current_locations": [
+        "見積もりの質問後半"
+      ],
+      "importance": "高",
+      "primary_page": "見積もり",
+      "positions": [
+        "既存の質問"
+      ],
+      "decision_status": "4目的は本人の方針・具体的な配置は今回の編集案",
+      "proposed_locations": [
+        "見積もり：既存の質問"
+      ]
+    },
+    {
+      "id": "estimate-result",
+      "label": "見積もりの明細・小計・税・合計・範囲",
+      "current_locations": [
+        "見積もり完成画面"
+      ],
+      "importance": "高",
+      "primary_page": "見積もり",
+      "positions": [
+        "完成画面"
+      ],
+      "decision_status": "4目的は本人の方針・具体的な配置は今回の編集案",
+      "proposed_locations": [
+        "見積もり：完成画面"
+      ]
+    },
+    {
+      "id": "estimate-comparison",
+      "label": "ほかの組み合わせの見積もり",
+      "current_locations": [
+        "完成画面後半",
+        "固定バー"
+      ],
+      "importance": "補助",
+      "primary_page": "見積もり",
+      "positions": [
+        "比較・固定バー"
+      ],
+      "decision_status": "4目的は本人の方針・具体的な配置は今回の編集案",
+      "proposed_locations": [
+        "見積もり：比較・固定バー"
+      ]
+    },
+    {
+      "id": "estimate-export",
+      "label": "PDF・共有URL・選び直し",
+      "current_locations": [
+        "見積もり完成画面"
+      ],
+      "importance": "高",
+      "primary_page": "見積もり",
+      "positions": [
+        "完成画面"
+      ],
+      "decision_status": "4目的は本人の方針・具体的な配置は今回の編集案",
+      "proposed_locations": [
+        "見積もり：完成画面"
+      ]
+    },
+    {
+      "id": "transaction-terms",
+      "label": "修正・キャンセル・支払い等の取引条件",
+      "current_locations": [
+        "見積もりの折りたたみ"
+      ],
+      "importance": "詳細",
+      "primary_page": "見積もり",
+      "positions": [
+        "既存の開閉内"
+      ],
+      "decision_status": "4目的は本人の方針・具体的な配置は今回の編集案",
+      "proposed_locations": [
+        "見積もり：既存の開閉内"
+      ]
+    },
+    {
+      "id": "contact-fields",
+      "label": "問い合わせフォームの入力項目",
+      "current_locations": [
+        "お問い合わせ中央"
+      ],
+      "importance": "高",
+      "primary_page": "お問い合わせ",
+      "positions": [
+        "フォーム"
+      ],
+      "decision_status": "4目的は本人の方針・具体的な配置は今回の編集案",
+      "proposed_locations": [
+        "お問い合わせ：フォーム"
+      ]
+    },
+    {
+      "id": "contact-process",
+      "label": "返信目安・相談から依頼までの流れ",
+      "current_locations": [
+        "お問い合わせ冒頭・下部"
+      ],
+      "importance": "補助",
+      "primary_page": "お問い合わせ",
+      "positions": [
+        "冒頭・フォーム後"
+      ],
+      "decision_status": "4目的は本人の方針・具体的な配置は今回の編集案",
+      "proposed_locations": [
+        "お問い合わせ：冒頭・フォーム後"
+      ]
+    },
+    {
+      "id": "contact-email",
+      "label": "メールでの直接連絡先",
+      "current_locations": [
+        "お問い合わせ末尾"
+      ],
+      "importance": "補助",
+      "primary_page": "お問い合わせ",
+      "positions": [
+        "末尾"
+      ],
+      "decision_status": "4目的は本人の方針・具体的な配置は今回の編集案",
+      "proposed_locations": [
+        "お問い合わせ：末尾"
+      ]
+    },
+    {
+      "id": "external-profiles",
+      "label": "GitHub・YouTubeへのリンク",
+      "current_locations": [
+        "フッター"
+      ],
+      "importance": "高",
+      "primary_page": "トップ",
+      "positions": [
+        "技術発信のYouTube・個人開発のGitHub"
+      ],
+      "decision_status": "2026-10-26 本人のトップ統合指示を反映",
+      "proposed_locations": [
+        "トップ：技術発信・個人開発のそれぞれの欄"
+      ]
+    },
+    {
+      "id": "navigation",
+      "label": "屋号・お問い合わせ",
+      "current_locations": [
+        "ヘッダー"
+      ],
+      "importance": "高",
+      "primary_page": "全ページのヘッダー",
+      "positions": [
+        "屋号を左、お問い合わせを右に置く1段構成"
+      ],
+      "decision_status": "2026-10-26 本人の活動ナビ削除指示を反映",
+      "proposed_locations": [
+        "全ページのヘッダー：屋号・お問い合わせのみ"
+      ]
+    }
+  ],
+  "existing_constraints": [
+    "UIは無彩色、画像は色を残す",
+    "フォントサイズは24・18・14pxの3種類",
+    "補足説明はできるだけ減らす",
+    "既存の料金・条件・共有URL・PDFの動作は維持する",
+    "ローカルで検討し、公開サイトは変更しない",
+    "トップの活動紹介は体言止め中心で短くし、数値と比較条件を残す（2026-10-26本人指定）"
+  ],
+  "question_revisions": [
+    {
+      "id": "SITE-Q01",
+      "reason": "Web開発とAI導入支援をわけて",
+      "source": "2026-10-26の本人回答",
+      "previous_options": [
+        {
+          "id": "A",
+          "label": "Web開発・AI導入の仕事につなげる",
+          "value": "依頼を検討する企業が、任せられる開発範囲と実績を判断できるようにします。",
+          "evidence_ids": [
+            "SITE-DEV"
+          ]
+        },
+        {
+          "id": "B",
+          "label": "採用・業務委託の相談につなげる",
+          "value": "採用担当者や開発チームが、経験・スキルと任せたい役割が合うか判断できるようにします。",
+          "evidence_ids": [
+            "SITE-CAREER"
+          ]
+        },
+        {
+          "id": "C",
+          "label": "製品PR・タイアップの依頼につなげる",
+          "value": "企業の担当者が、制作例・視聴者・料金からPRを依頼するか判断できるようにします。",
+          "evidence_ids": [
+            "SITE-PR"
+          ]
+        },
+        {
+          "id": "D",
+          "label": "登壇・社内勉強会の依頼につなげる",
+          "value": "イベントや勉強会の担当者が、話せるテーマと登壇実績を確認できるようにします。",
+          "evidence_ids": [
+            "SITE-TALK"
+          ]
+        },
+        {
+          "id": "E",
+          "label": "技術発信・個人開発の活動を知ってもらう",
+          "value": "技術に関心のある人が、動画・GitHub・公開ツールを見つけて利用できるようにします。",
+          "evidence_ids": [
+            "SITE-ACTIVITY"
+          ]
+        }
+      ]
+    }
+  ],
+  "answered_questions": [
+    {
+      "id": "SITE-Q01",
+      "question": {
+        "id": "SITE-Q01",
+        "prompt": "このサイトで、優先してつなげたい成果はどれですか？",
+        "context": "Web開発とAI導入支援を別の目的として扱います。優先する成果を選んだあと、各情報の重要度と掲載場所を1項目ずつ確認します。",
+        "options": [
+          {
+            "id": "A",
+            "label": "Web開発の仕事につなげる",
+            "value": "企業が、WebサービスやMCPサーバーの設計・実装・運用を任せられるか判断できるようにします。",
+            "evidence_ids": [
+              "SITE-WEB"
+            ]
+          },
+          {
+            "id": "B",
+            "label": "AI導入支援の仕事につなげる",
+            "value": "企業が、AIツールの選定や開発フローの整備、チームへの定着を相談できるようにします。",
+            "evidence_ids": [
+              "SITE-AI"
+            ]
+          },
+          {
+            "id": "C",
+            "label": "採用・業務委託の相談につなげる",
+            "value": "採用担当者や開発チームが、経験・スキルと任せたい役割が合うか判断できるようにします。",
+            "evidence_ids": [
+              "SITE-CAREER"
+            ]
+          },
+          {
+            "id": "D",
+            "label": "製品PR・タイアップの依頼につなげる",
+            "value": "企業の担当者が、制作例・視聴者・料金からPRを依頼するか判断できるようにします。",
+            "evidence_ids": [
+              "SITE-PR"
+            ]
+          },
+          {
+            "id": "E",
+            "label": "登壇・社内勉強会の依頼につなげる",
+            "value": "イベントや勉強会の担当者が、話せるテーマと登壇実績を確認できるようにします。",
+            "evidence_ids": [
+              "SITE-TALK"
+            ]
+          },
+          {
+            "id": "F",
+            "label": "技術発信・個人開発の活動を知ってもらう",
+            "value": "技術に関心のある人が、動画・GitHub・公開ツールを見つけて利用できるようにします。",
+            "evidence_ids": [
+              "SITE-ACTIVITY"
+            ]
+          }
+        ],
+        "allow_six_options": true,
+        "option_count_reason": "本人の指示でWeb開発とAI導入支援を分け、ほかの候補も残すため。"
+      },
+      "answer_raw": "B, D, E, F",
+      "selected_options": [
+        {
+          "id": "B",
+          "label": "AI導入支援の仕事につなげる",
+          "value": "企業が、AIツールの選定や開発フローの整備、チームへの定着を相談できるようにします。",
+          "evidence_ids": [
+            "SITE-AI"
+          ]
+        },
+        {
+          "id": "D",
+          "label": "製品PR・タイアップの依頼につなげる",
+          "value": "企業の担当者が、制作例・視聴者・料金からPRを依頼するか判断できるようにします。",
+          "evidence_ids": [
+            "SITE-PR"
+          ]
+        },
+        {
+          "id": "E",
+          "label": "登壇・社内勉強会の依頼につなげる",
+          "value": "イベントや勉強会の担当者が、話せるテーマと登壇実績を確認できるようにします。",
+          "evidence_ids": [
+            "SITE-TALK"
+          ]
+        },
+        {
+          "id": "F",
+          "label": "技術発信・個人開発の活動を知ってもらう",
+          "value": "技術に関心のある人が、動画・GitHub・公開ツールを見つけて利用できるようにします。",
+          "evidence_ids": [
+            "SITE-ACTIVITY"
+          ]
+        }
+      ],
+      "source": "2026-10-26 第1問への本人回答"
+    },
+    {
+      "id": "SITE-Q02",
+      "question": {
+        "id": "SITE-Q02",
+        "prompt": "トップページで、自己紹介の次に最初に見せたい活動はどれですか？",
+        "context": "AI導入支援・製品PR・登壇・技術発信／個人開発の4つを優先します。今回は、自己紹介のすぐ下で何を最初に見せるかだけを決めます。",
+        "options": [
+          {
+            "id": "A",
+            "label": "AI導入支援を最初に見せる",
+            "value": "「チームへのAI導入支援」を見出しに、支援内容と導入の成果を先に見せます。導入を検討する企業が、相談できる範囲を把握できます。",
+            "evidence_ids": [
+              "OWNER-Q01",
+              "SITE-AI"
+            ]
+          },
+          {
+            "id": "B",
+            "label": "製品PR・タイアップを最初に見せる",
+            "value": "「製品PR・動画制作」を見出しに、制作例と料金ページへの入口を先に見せます。PR担当者が、制作内容と費用を確認できます。",
+            "evidence_ids": [
+              "OWNER-Q01",
+              "SITE-PR"
+            ]
+          },
+          {
+            "id": "C",
+            "label": "登壇・社内勉強会を最初に見せる",
+            "value": "「技術登壇・社内勉強会」を見出しに、話せるテーマと登壇実績を先に見せます。主催者が、依頼したい内容と合うか判断できます。",
+            "evidence_ids": [
+              "OWNER-Q01",
+              "SITE-TALK"
+            ]
+          },
+          {
+            "id": "D",
+            "label": "技術発信・個人開発を最初に見せる",
+            "value": "「技術発信・個人開発」を見出しに、YouTube・GitHub・公開ツールを先に見せます。発信や制作物を通じて、どんな活動をしているか知ってもらいます。",
+            "evidence_ids": [
+              "OWNER-Q01",
+              "SITE-ACTIVITY"
+            ]
+          },
+          {
+            "id": "E",
+            "label": "4つの活動を同じ重みで見せる",
+            "value": "「主な活動」の下に4つの概要を並べ、それぞれの詳細へ進めるようにします。訪れた人が、関心のある活動を選べます。",
+            "evidence_ids": [
+              "OWNER-Q01"
+            ]
+          }
+        ]
+      },
+      "answer_raw": "B, D, E, F を重視してるので、その感じで全体をこうし直してみて",
+      "selected_options": [],
+      "interpretation": "第2問の選択肢にはFがないため、第1問で選んだ4目的を再確認し、その方針でサイト全体の実装を任せる指示として扱う。",
+      "source": "2026-10-26 本人回答"
+    }
+  ],
+  "prioritized_outcomes": [
+    {
+      "id": "B",
+      "label": "AI活用支援の仕事につなげる",
+      "value": "企業が、AIツールの選定や開発フローの整備、チームへの定着を相談できるようにします。",
+      "evidence_ids": [
+        "SITE-AI"
+      ]
+    },
+    {
+      "id": "D",
+      "label": "製品PR・タイアップの依頼につなげる",
+      "value": "企業の担当者が、制作例・視聴者・料金からPRを依頼するか判断できるようにします。",
+      "evidence_ids": [
+        "SITE-PR"
+      ]
+    },
+    {
+      "id": "E",
+      "label": "登壇・社内勉強会の依頼につなげる",
+      "value": "イベントや勉強会の担当者が、話せるテーマと登壇実績を確認できるようにします。",
+      "evidence_ids": [
+        "SITE-TALK"
+      ]
+    },
+    {
+      "id": "F",
+      "label": "技術発信・個人開発の活動を知ってもらう",
+      "value": "技術に関心のある人が、動画・GitHub・公開ツールを見つけて利用できるようにします。",
+      "evidence_ids": [
+        "SITE-ACTIVITY"
+      ]
+    }
+  ],
+  "outcome_order": null,
+  "implementation": {
+    "status": "local_ready",
+    "scope": "local_only",
+    "priority_order": "技術発信→製品PR→個人開発→AI動画編集→登壇は本人の自己紹介と同順。既存のAI活用支援は末尾に保持。",
+    "review_url": "http://127.0.0.1:8776/"
+  }
+}

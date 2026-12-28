@@ -1,7 +1,7 @@
 {
   "trees": {
     ".agents/skills/update-miyabiya-studio": {
-      "SKILL.md": "86309957534a0b4de3cf6e08603f0ba813ad78e70b7b625de8ce58a0d4856d57",
+      "SKILL.md": "68fef583d62a306d57b0f2607b57dc132839f7acec8c012965a6e3c5082a15ad",
       "references/current-site.md": "47f60c887d9506d920c397ee8f11ba7cdcebd2230265e58c4891970e13fecc73",
       "references/maintenance.md": "3b9a072d218ac8556fea10e457381df940027227cb64a2c8bfe0bd8f9666bf1f",
       "agents/openai.yaml": "e80191e8003054acc9e6661237bdc623a17e50565bd7ee1025b69d228ebefa3f"

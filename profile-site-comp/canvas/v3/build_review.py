@@ -9,12 +9,37 @@ PAGES = [('/', 'トップ'), ('/site-review/', '今回の改善'), ('/site-audit
 history_pages = []
 # Local studies are optional and never enter the public site export.
 if (HERE.parents[1] / 'output/editorial-concept/site/index.html').exists():
-    history_pages = PAGES[1:]
-    PAGES = [('http://127.0.0.1:8777/', '新デザインの試作'), ('/', '従来の構成')]
+    site_paths = {'/', '/profile/', '/works/', '/services/', '/media/', '/talks/', '/membership/', '/pricing/', '/contact/'}
+    history_pages = [(path + '?__source=public' if path in site_paths else path, name) for path, name in PAGES[1:]]
+    PAGES = [('/', 'ローカルサイト（A案）'), ('/?__source=public', '従来の構成')]
 references = HERE.parents[1] / 'output/site-references/references.html'
 if references.exists():
     encoded = base64.b64encode(references.read_bytes()).decode()
     PAGES.insert(2, ('data:text/html;base64,' + encoded, '参考サイト10選'))
+compact_patterns = HERE / 'prototypes/compact-patterns/build.py'
+if compact_patterns.exists():
+    subprocess.run(['python3', str(compact_patterns)], check=True)
+    PAGES.insert(1, ('/compact-patterns/', '以前の3案'))
+typography = HERE / 'prototypes/typography/build.py'
+if typography.exists():
+    subprocess.run(['python3', str(typography)], check=True)
+    PAGES.insert(1, ('/__review/typography/', '文字サイズを比較'))
+content_interview = HERE / 'prototypes/content-interview/build.py'
+if content_interview.exists():
+    subprocess.run(['python3', str(content_interview)], check=True)
+    PAGES.insert(1, ('/__review/content/', '掲載内容を整理'))
+pr_cards = HERE / 'prototypes/pr-cards/build.py'
+if pr_cards.exists() and (HERE.parents[1] / 'output/editorial-concept/site/index.html').exists():
+    subprocess.run(['python3', str(pr_cards)], check=True)
+    PAGES.insert(1, ('/__review/pr-cards/', 'PRカード5案'))
+estimate_entry = HERE / 'prototypes/estimate-entry/build.py'
+if estimate_entry.exists() and (HERE.parents[1] / 'output/editorial-concept/site/index.html').exists():
+    subprocess.run(['python3', str(estimate_entry)], check=True)
+    PAGES.insert(1, ('/__review/estimate-entry/', '見積もりリンク5案'))
+bot_options = HERE.parents[1] / 'output/contact-bot-options/comparison.html'
+if bot_options.exists():
+    encoded = base64.b64encode(bot_options.read_bytes()).decode()
+    PAGES.insert(1, ('data:text/html;base64,' + encoded, 'ボット対策を比較'))
 avatar_options = HERE.parents[1] / 'output/avatar-options/comparison.html'
 if avatar_options.exists():
     avatar_review = HERE.parents[1] / 'output/editorial-concept/site/__review/avatar-options/index.html'
@@ -42,7 +67,6 @@ source = (HERE / 'review-template.html').read_text().replace('%%TABS%%', tabs)
 if history_pages:
     options = ''.join(f'<option value="{html.escape(path, quote=True)}">{name}</option>' for path, name in history_pages)
     source = source.replace('<div class="tools">', '<div class="tools"><select id="review-history" aria-label="これまでの確認"><option value="">過去の確認</option>' + options + '</select>')
-    source = source.replace('title="トップ" src="/"', 'title="新デザインの試作" src="http://127.0.0.1:8777/"')
     source = source.replace('</script>', """const past=document.querySelector('#review-history');
 past.onchange=()=>{if(!past.value)return;for(const tab of tabs){tab.setAttribute('aria-selected','false');tab.tabIndex=-1;}tabs[0].tabIndex=0;frame.title=past.selectedOptions[0].text;preview.setAttribute('aria-labelledby','review-history');frame.src=past.value;};
 tabs.forEach(tab=>{for(const event of ['click','keydown'])tab.addEventListener(event,()=>past.value='');});
@@ -63,6 +87,11 @@ if (HERE.parents[1] / 'output/editorial-concept/site/index.html').exists():
     import re
     from prototypes.editorial.monochrome import neutralize_css
     source = re.sub(r'(<style>)(.*?)(</style>)', lambda match: match[1] + neutralize_css(match[2]) + match[3], source, flags=re.S)
+# Keep the initial frame aligned with the first tab, including the adopted site.
+import re
+source = re.sub(r'(<iframe id="site-frame") title="[^"]*" src="[^"]*"',
+                lambda match: match[1] + ' title="' + html.escape(PAGES[0][1], quote=True) + '" src="' + html.escape(PAGES[0][0], quote=True) + '"',
+                source, count=1)
 out = HERE.parents[1] / 'output/3d-mode/review.html'
 out.parent.mkdir(parents=True, exist_ok=True)
 out.write_text(source)

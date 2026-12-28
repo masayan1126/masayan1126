@@ -1,0 +1,42 @@
+:root {color-scheme:light;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Noto Sans JP",Meiryo,sans-serif;color:#202020;background:#fff;font-size:14px;line-height:1.7}
+* {box-sizing:border-box}
+body {margin:0;background:#fff}
+button,select {font:inherit;color:inherit;background:#fff}
+a {color:inherit;text-decoration:none}
+:is(a,button,select):focus-visible {outline:3px solid #202020;outline-offset:5px}
+button {cursor:pointer}
+[hidden] {display:none!important}
+.review-shell {max-width:1160px;margin:auto;padding:32px}
+.review-intro h1 {margin:0 0 8px;font-size:24px;line-height:1.4}
+.review-intro p {margin:0;color:#606060;font-size:14px;max-width:58em}
+.view-tabs {display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 32px}
+.view-tabs button {min-height:44px;padding:8px 16px;border:0;border-radius:0;background:#f3f3f3}
+.view-tabs button[aria-selected="true"] {color:#fff;background:#202020}
+.shared-context {margin-bottom:32px}
+.shared-context h2 {display:flex;gap:10px;align-items:center;margin:0;font-size:18px;line-height:1.5}
+.shared-context h2 svg {width:20px;height:20px;flex:none}
+.shared-context>a {display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-left:30px;font-size:14px}
+.jump-links {display:flex;flex-wrap:wrap;gap:0 20px;margin-bottom:32px}
+.jump-links a {display:inline-flex;align-items:center;min-height:44px;color:#606060;font-size:12px}
+.choices {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 40px;padding:0;margin:0;list-style:none}
+.candidate {min-width:0;scroll-margin-top:16px}
+.candidate h3 {display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;font-size:18px;line-height:1.5;margin:0 0 8px}
+.recommended {font-size:12px;font-weight:400;color:#606060}
+.candidate p {font-size:12px;color:#606060;margin:0;line-height:1.7;min-height:42px}
+.stage {display:flex;align-items:flex-start;min-height:224px;padding:20px 0 12px}
+.preview-button {display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0;border:0;background:none;font-size:14px}
+.context-tools {display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:16px}
+.context-tools label {font-size:14px}
+.context-tools select {min-height:44px;padding:8px 12px;border:1px solid #aaa;max-width:100%}
+.context-note {font-size:12px;color:#606060;margin:0 0 16px}
+#context-frame {display:block;width:100%;height:740px;border:0;background:#fff}
+.back-top {display:inline-flex;align-items:center;min-height:44px;margin-top:40px;font-size:14px}
+@media(max-width:680px) {
+  .review-shell {padding:24px}
+  .choices {grid-template-columns:1fr;gap:40px}
+  .review-intro h1 {font-size:24px}
+  .candidate p {min-height:0}
+  .stage {min-height:0;padding-block:20px}
+  .shared-context h2 {align-items:flex-start}
+  #context-frame {height:720px}
+}

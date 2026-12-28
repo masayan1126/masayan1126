@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>文字サイズを3段階に揃える</title>
+  <link rel="stylesheet" href="typography.css">
+  <script type="module" src="typography.mjs"></script>
+</head>
+<body>
+  <header class="heading">
+    <h1>文字サイズを3段階に揃える</h1>
+    <p>大・中・小の3サイズを、PC・スマホ共通で使います。調整は下のプレビューに反映されます。</p>
+  </header>
+  <div class="workspace">
+    <aside class="controls" aria-label="文字サイズの設定">
+      <div class="presets" role="group" aria-label="文字サイズの3案">
+        <button data-preset="a" aria-pressed="true"><b>A</b> コンパクト <small>採用</small></button>
+        <button data-preset="b" aria-pressed="false"><b>B</b> 読みやすく</button>
+        <button data-preset="c" aria-pressed="false"><b>C</b> 見出しを大きく</button>
+      </div>
+      <p id="preset-description">24・18・14pxの3種類で、コンパクトにまとめます。</p>
+      <details id="role-settings" open>
+      <summary>3サイズを調整する</summary>
+      <div class="table-wrap">
+        <table>
+          <caption>文字サイズ（PC・スマホ共通）</caption>
+          <thead><tr><th scope="col">用途</th><th scope="col">サイズ（px）</th></tr></thead>
+          <tbody id="size-fields"></tbody>
+        </table>
+      </div>
+      <p class="note">入力欄には「中」のサイズを使います。</p>
+      <div class="editor-actions">
+        <button id="reset">この案の初期値に戻す</button>
+        <button id="copy">設定をコピー</button>
+      </div>
+      <p id="status" role="status" aria-live="polite"></p>
+      <details><summary>設定の一覧を見る</summary><textarea id="settings" readonly aria-label="現在の文字サイズ設定" rows="8"></textarea></details>
+      </details>
+    </aside>
+    <main class="preview-area">
+      <div class="preview-tools">
+        <label>ページ <select id="preview-page">
+          <option value="/">トップ</option><option value="/works/">実績</option>
+          <option value="/profile/">経歴</option><option value="/services/">依頼できること</option>
+          <option value="/#product-pr">PR</option><option value="/talks/">登壇</option>
+          <option value="/pricing/">見積もり</option><option value="/contact/">問い合わせ</option>
+          <option value="/membership/">メンバーシップ</option>
+        </select></label>
+        <label>表示幅 <select id="preview-width"><option value="">PC幅</option><option value="390">スマホ 390px</option><option value="320">スマホ 320px</option></select></label>
+        <label class="original"><input id="show-original" type="checkbox"> 現在のサイズと比較</label>
+      </div>
+      <p id="preview-status">A案を表示しています</p>
+      <p id="actual-sizes" aria-live="polite"></p>
+      <div class="viewport" id="viewport"><iframe id="type-frame" title="文字サイズを調整したサイト" src="/"></iframe></div>
+    </main>
+  </div>
+</body>
+</html>

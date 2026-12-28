@@ -1,0 +1,32 @@
+/* Shared by the comparison and its five private homepage previews. */
+.pr-study-link {display:grid;align-items:start;gap:0;max-width:100%;padding:0;border:0;border-radius:0;background:none;color:#202020;text-decoration:none;box-shadow:none}
+.pr-study-link .pr-study-thumbnail {display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border:0;border-radius:0}
+.pr-study-link .pr-study-copy {display:grid;align-content:start;gap:8px;min-width:0}
+.pr-study-link .pr-study-title {display:block;margin:0;color:inherit;font-size:14px;font-weight:500;line-height:1.6;overflow-wrap:anywhere}
+.pr-study-nowrap {white-space:nowrap}
+.pr-study-link .pr-study-action {display:inline-flex;align-items:center;gap:6px;color:#606060;font-size:12px;font-weight:400;line-height:1.6}
+.pr-study-link .pr-study-action svg {display:block;width:10px;height:10px;flex:none}
+.pr-study-link:hover .pr-study-title {color:#606060}
+.pr-study-link:focus-visible {outline:3px solid #202020;outline-offset:5px}
+.pr-study-a {width:200px;gap:12px}
+.pr-study-a .pr-study-thumbnail {width:160px}
+.pr-study-b {grid-template-columns:112px minmax(0,1fr);gap:16px;width:360px}
+.pr-study-c {grid-template-columns:56px minmax(0,1fr) 14px;gap:12px;width:400px;align-items:center;min-height:64px}
+.pr-study-c .pr-study-copy {gap:4px}
+.pr-study-c .pr-study-arrow {align-self:center;font-size:14px}
+.pr-study-d {width:160px;gap:10px}
+.pr-study-d .pr-study-media {position:relative;display:block;width:160px}
+.pr-study-d .pr-study-play {position:absolute;right:6px;bottom:6px;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#fff;color:#202020}
+.pr-study-d .pr-study-play svg {display:block;width:12px;height:12px}
+.pr-study-d .pr-study-copy {gap:6px}
+.pr-study-e {grid-template-columns:minmax(0,1fr) 88px;gap:16px;width:360px}
+body.site-renewal.editorial.compact-local #product-pr .pr-study-link {margin-left:30px;max-width:calc(100% - 30px)}
+body.site-renewal.editorial.compact-local #product-pr .pr-section-header {margin-bottom:24px}
+@layer local-typography {
+  body.site-renewal.editorial.compact-local .pr-study-title {font-size:.875rem!important}
+  body.site-renewal.editorial.compact-local .pr-study-action {font-size:.75rem!important}
+}
+@media(max-width:360px) {
+  .pr-study-b {grid-template-columns:96px minmax(0,1fr);gap:12px}
+  .pr-study-e {grid-template-columns:minmax(0,1fr) 72px;gap:12px}
+}

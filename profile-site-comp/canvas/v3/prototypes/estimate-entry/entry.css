@@ -1,0 +1,53 @@
+/* Private design proposals only. The adopted card and estimator stay intact. */
+.estimate-entry-region {color:#202020;container-type:inline-size}
+.estimate-entry-region .activity-group {display:block}
+.estimate-entry-region .pr-section-header {margin:0 0 24px}
+.estimate-entry-region h3 {display:flex;align-items:flex-start;gap:10px;font-size:18px;line-height:1.6;margin:0;font-weight:650;min-width:0}
+.estimate-entry-region h3 svg {width:20px;height:20px;flex:none;margin-top:4px}
+.estimate-entry-region .pr-video-plain {display:grid;width:200px;max-width:calc(100% - 30px);gap:12px;padding:0;margin-left:30px;border:0;background:none;box-shadow:none;color:#202020;text-decoration:none}
+.estimate-entry-region .pr-video-plain img {display:block;width:160px;height:90px;object-fit:cover}
+.estimate-entry-region .pr-video-copy {display:grid;gap:8px;min-width:0}
+.estimate-entry-region .pr-video-title {font-size:14px;font-weight:500;line-height:1.6}
+.estimate-entry-region .pr-video-kind {white-space:nowrap}
+.estimate-entry-region .pr-video-action {display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#606060;line-height:1.6}
+.estimate-entry-link {display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0;border:0;border-radius:0;background:none;color:#202020;font-size:14px;font-weight:550;line-height:1.6;text-decoration:none;max-width:100%}
+.estimate-entry-link>span:first-child {min-width:0}
+.estimate-entry-link>span:last-child {flex:none}
+.estimate-entry-link:is(.entry-primary,.entry-secondary) {padding:10px 16px;border:1px solid #202020}
+body.site-renewal.editorial.compact-local .estimate-entry-link.entry-primary,
+.estimate-entry-link.entry-primary {background:#202020;color:#fff}
+body.site-renewal.editorial.compact-local .estimate-entry-link.entry-primary:hover,
+.estimate-entry-link.entry-primary:hover {background:#404040;border-color:#404040;color:#fff}
+.estimate-entry-link.entry-secondary {background:#fff;color:#202020;border-color:#b8b8b8}
+.estimate-entry-link.entry-secondary:hover {background:#f6f6f6}
+.estimate-entry-link.entry-text:hover {color:#606060}
+.estimate-entry-region :is(a,button):focus-visible,.estimate-entry-floating a:focus-visible {outline:3px solid #202020;outline-offset:4px}
+body.site-renewal.editorial.compact-local .estimate-entry-region.entry-layout-a .pr-section-header,
+.estimate-entry-region.entry-layout-a .pr-section-header {display:flex;align-items:flex-start;justify-content:space-between;gap:20px}
+.entry-layout-a .estimate-entry-link {flex:none;align-self:center;white-space:nowrap}
+.estimate-entry-before {margin:0 0 24px 30px}
+.estimate-entry-after {margin:24px 0 0 30px}
+.estimate-entry-split {display:grid;grid-template-columns:200px minmax(0,1fr);gap:40px;margin-left:30px;align-items:start}
+body.site-renewal.editorial.compact-local .estimate-entry-split .pr-video-plain,
+.estimate-entry-split .pr-video-plain {margin:0;max-width:100%}
+.estimate-entry-invitation {padding-top:4px}
+.estimate-entry-invitation p {font-size:14px;color:#606060;margin:0 0 12px;line-height:1.7}
+.estimate-entry-floating {position:fixed;z-index:50;left:50%;bottom:20px;transform:translateX(-50%);display:flex;justify-content:space-between;align-items:center;gap:24px;width:min(704px,calc(100% - 40px));padding:16px 20px;background:#fff;color:#202020;box-shadow:0 4px 28px #0002}
+.estimate-entry-floating[hidden] {display:none!important}
+.estimate-entry-floating p {font-size:14px;line-height:1.6;margin:0;font-weight:550}
+.estimate-entry-floating a {flex:none}
+.entry-floating-example {position:static;transform:none;width:100%;padding:16px 0;box-shadow:none;gap:14px}
+.floating-example-label {font-size:12px;color:#606060;margin:20px 0 0 30px}
+.entry-layout-e .entry-floating-example {margin-left:30px;width:calc(100% - 30px)}
+@container(max-width:560px) {
+  body.site-renewal.editorial.compact-local .estimate-entry-region.entry-layout-a .pr-section-header,
+  .estimate-entry-region.entry-layout-a .pr-section-header {display:grid;gap:4px}
+  .entry-layout-a .estimate-entry-link {justify-self:start;margin-left:30px}
+  .estimate-entry-split {grid-template-columns:1fr;gap:24px}
+}
+@media(max-width:680px) {
+  .estimate-entry-floating {bottom:max(12px,env(safe-area-inset-bottom));width:calc(100% - 32px);padding:12px 16px;gap:12px}
+  .estimate-entry-floating p {max-width:10em}
+  .estimate-entry-floating .estimate-entry-link {padding-inline:12px}
+  .entry-floating-example {width:100%;padding:16px 0}
+}

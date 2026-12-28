@@ -1,0 +1,15 @@
+{
+  "date": "2026-10-26",
+  "tool": "built-in image_gen",
+  "use_case": "background-extraction",
+  "source": "canvas/assets/avatar.webp",
+  "source_sha256": "566d2015bb7efbcd78743ef51608029749ead283ae2af0b540295ec31e3899e8",
+  "generated_source": "~/.codex/generated_images/01a16cef-781e-7502-a18f-c8d259572e83/exec-dc8c041b-92f7-4cfa-be95-8625bc83defb.png",
+  "transparent_background": true,
+  "prompt": "Use case: background-extraction. Edit target: the supplied existing 160×160 pixel-art profile portrait. Remove ONLY the uniform pale blue/lavender backdrop outside the character silhouette and make it genuinely transparent with an alpha channel. Preserve the exact existing boy, dark hair, blue cap, face, expression, outlines, white shirt, colors, pixel-art edges, silhouette and original composition. The blue cap is part of the subject and must remain opaque blue. Do not redraw, restyle, beautify, reframe, add details, enlarge the character, invent lower-body areas, create a circular disk, add a shadow or add any new background. Keep the same square framing and subject scale. This is a precise cutout of the supplied character, not a new portrait. Output a PNG with real transparent background.",
+  "width": 1254,
+  "height": 1254,
+  "output": "avatar-cutout.png",
+  "transparent_pixels": 653051,
+  "output_sha256": "6ad748904fc99cc04e7c60a97a3c2a9dea51d7bb7ff2892ed4490d97de28ca99"
+}

@@ -33,7 +33,7 @@ graph TB
     subgraph skills["Claude Code Skills"]
         planner["youtube-content-planner"]
         deeptechinit["deep-tech-init"]
-        uploadyt["upload-youtube"]
+        uploadyt["upload-video-to-youtube"]
         calsync["calendar-sync"]
         weeklydeep["weekly-deep-read"]
         planning["planning-session 計画中"]
@@ -179,7 +179,7 @@ flowchart LR
         gemini["Geminiタブ×4 自動起動\n（サムネイル生成用）"]
         record["Screen Studio 撮影編集"]
         transcript["文字起こし メタデータ生成"]
-        upload["upload-youtube"]
+        upload["upload-video-to-youtube"]
         published["backlog.md published"]
         gcal -->|当日実行| init
         init --> gemini

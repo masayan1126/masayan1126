@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Discord を Claude Code Channels に接続する手順</title>
+<style>
+:root{
+  --bg:#FAFAF7; --paper:#FFFFFF; --ink:#1F1E1D; --muted:#6B6862;
+  --accent:#CC785C; --line:#E5E3DC; --sand:#F2EFE7;
+}
+*{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Sans","Noto Sans JP",sans-serif;
+  line-height:1.75;font-size:16px;}
+.wrap{max-width:880px;margin:0 auto;padding:56px 24px 96px;}
+header.doc{border-bottom:1px solid var(--line);padding-bottom:26px;}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700;}
+h1.title{font-size:32px;line-height:1.25;margin:10px 0 14px;font-weight:800;letter-spacing:-.01em;}
+.summary{font-size:17px;color:#3a3934;margin:0 0 18px;}
+.meta{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--muted);margin:0;padding:0;list-style:none;}
+.meta b{color:var(--ink);font-weight:600;}
+nav.toc{margin:34px 0 0;padding:18px 20px;background:var(--sand);border:1px solid var(--line);border-radius:10px;}
+nav.toc h2{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 10px;font-weight:700;}
+nav.toc ol{margin:0;padding-left:22px;}
+nav.toc li{margin:3px 0;}
+nav.toc a{color:var(--ink);text-decoration:none;}
+nav.toc a:hover{color:var(--accent);text-decoration:underline;}
+.step{margin:46px 0 0;padding-top:30px;border-top:1px solid var(--line);}
+.step-head{display:flex;align-items:baseline;gap:12px;}
+.num{font-variant-numeric:tabular-nums;font-weight:800;color:var(--accent);font-size:13px;
+  border:1px solid var(--accent);border-radius:6px;padding:2px 9px;white-space:nowrap;}
+.step h3{font-size:21px;margin:0;font-weight:700;line-height:1.35;}
+.action{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;background:var(--sand);
+  border:1px solid var(--line);border-radius:6px;padding:3px 9px;color:#3a3934;display:inline-block;margin:14px 0 0;word-break:break-word;}
+.detail{margin:14px 0 0;color:#2c2b28;}
+.shot{margin:16px 0 0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--paper);}
+.shot img{display:block;width:100%;height:auto;}
+.shot+.shot{margin-top:10px;}
+.urlline{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:var(--muted);
+  margin:10px 0 0;word-break:break-all;}
+.note{margin:14px 0 0;padding:10px 14px;border-left:3px solid var(--accent);background:var(--paper);
+  color:#3a3934;font-size:14px;border-radius:0 6px 6px 0;}
+.note b{color:var(--ink);}
+footer.doc{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);}
+@media print{
+  body{background:#fff;font-size:12pt;}
+  .wrap{padding:0;max-width:none;}
+  nav.toc,.step,.shot{break-inside:avoid;}
+  a{color:inherit;text-decoration:none;}
+}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="doc">
+      <div class="eyebrow">操作手順書 / Runbook</div>
+      <h1 class="title">Discord を Claude Code Channels に接続する手順</h1>
+      <p class="summary">Discord Developer Portal で Bot を作成し、Claude Code の公式 discord channel プラグインとペアリングして、Discord の DM から自分のローカル Claude Code セッションへメッセージを push できるようにする。外出先からスマホの Discord で自宅マシンの実ファイルを操作させる用途。</p>
+      <ul class="meta">
+        <li><b>作成日</b> 2026-07-07</li>
+        <li><b>環境</b> macOS / Chrome (Discord Developer Portal) + Claude Code CLI v2.1.202 + Bun 1.3.7</li>
+        <li><b>ステップ数</b> 10</li>
+      </ul>
+    </header>
+    <nav class="toc">
+      <h2>目次</h2>
+      <ol>
+      <li><a href="#step-1">前提条件を確認する</a></li>
+      <li><a href="#step-2">Discord Developer Portal で新しいアプリケーションを作成</a></li>
+      <li><a href="#step-3">Bot トークンを取得する</a></li>
+      <li><a href="#step-4">Message Content Intent を有効化する</a></li>
+      <li><a href="#step-5">OAuth2 URL Generator で招待URLを作りサーバーに追加</a></li>
+      <li><a href="#step-6">Claude Code に discord プラグインを導入</a></li>
+      <li><a href="#step-7">Bot トークンを登録する</a></li>
+      <li><a href="#step-8">--channels フラグ付きで Claude Code を再起動</a></li>
+      <li><a href="#step-9">アカウントをペアリングして allowlist で固める</a></li>
+      <li><a href="#step-10">動作確認</a></li>
+      </ol>
+    </nav>
+    <section class="step" id="step-1">
+      <div class="step-head"><span class="num">STEP 1</span><h3>前提条件を確認する</h3></div>
+      <p class="action">bun --version ; claude --version</p>
+      <p class="detail">Channels はリサーチプレビュー機能。以下を満たすこと。① Bun がインストール済み（`bun --version`）。② Claude Code が v2.1.80 以上（このマシンは 2.1.202）。③ 認証が claude.ai / Console API（Bedrock・Vertex・Foundry は非対応）。④ プラン。個人 Pro/Max は既定で利用可、Team/Enterprise は Owner が claude.ai の Admin settings → Claude Code → Channels で有効化が必要。⑤ マーケットプレイス `claude-plugins-official` が登録済み。</p>
+      <p class="note"><b>メモ:</b> このマシンでは Bun 1.3.7 / claude 2.1.202 / marketplace 登録済み を確認済み。</p>
+    </section>
+    <section class="step" id="step-2">
+      <div class="step-head"><span class="num">STEP 2</span><h3>Discord Developer Portal で新しいアプリケーションを作成</h3></div>
+      <p class="action">open https://discord.com/developers/applications → 「新しいアプリケーション」</p>
+      <p class="detail">Discord にログインした状態で Developer Portal を開く。右上の「新しいアプリケーション（New Application）」をクリック。モーダルでアプリ名（例: Claude Code Channel）を入力し、『Discord Developer ToS と Developer Policy に同意する』にチェックを入れて「作成」。アプリ名は後から変更できる。</p>
+      <p class="urlline">https://discord.com/developers/applications</p>
+      <p class="note"><b>メモ:</b> ToS 同意チェックは本人の同意事項。初回アクセス時は「利用理由」オンボーディング画面が挟まる場合があり、その際は『Botを作成したい』を選ぶかスキップして良い。</p>
+    </section>
+    <section class="step" id="step-3">
+      <div class="step-head"><span class="num">STEP 3</span><h3>Bot トークンを取得する</h3></div>
+      <p class="action">左メニュー Bot → 「Reset Token」→ 表示された値をコピー</p>
+      <p class="detail">作成したアプリの左メニュー「Bot」を開く。必要ならユーザー名を設定。「Reset Token（トークンをリセット）」をクリックすると Bot トークンが一度だけ表示されるので、その場でコピーする。この値は後の `/discord:configure` で使う。</p>
+      <p class="note"><b>メモ:</b> ★機密情報。トークンはパスワード相当。公開リポジトリ・チャット・スクショに絶対に貼らないこと。漏れたら同画面で再度 Reset Token すれば旧トークンは無効化される。</p>
+    </section>
+    <section class="step" id="step-4">
+      <div class="step-head"><span class="num">STEP 4</span><h3>Message Content Intent を有効化する</h3></div>
+      <p class="action">Bot ページ → Privileged Gateway Intents → 「Message Content Intent」を ON</p>
+      <p class="detail">同じ Bot ページを下にスクロールし、「Privileged Gateway Intents」セクションの「Message Content Intent」トグルを ON にする。これが無いと Bot がメッセージ本文を読めず、ペアリングもチャットも機能しない。変更後は「変更を保存」を押す。</p>
+      <p class="note"><b>メモ:</b> 3 つある Intent のうち必要なのは Message Content Intent のみ。</p>
+    </section>
+    <section class="step" id="step-5">
+      <div class="step-head"><span class="num">STEP 5</span><h3>OAuth2 URL Generator で招待URLを作りサーバーに追加</h3></div>
+      <p class="action">左メニュー OAuth2 → URL Generator → scope=bot + 権限選択 → URLを開いてサーバー選択</p>
+      <p class="detail">左メニュー「OAuth2」→「URL Generator」を開く。SCOPES で `bot` にチェック。続いて表示される BOT PERMISSIONS で次の6つを有効化: View Channels / Send Messages / Send Messages in Threads / Read Message History / Attach Files / Add Reactions。ページ下部に生成される URL をコピーしてブラウザで開き、Bot を追加したい自分のサーバーを選んで「認証」する。</p>
+      <p class="urlline">https://discord.com/developers/applications</p>
+      <p class="note"><b>メモ:</b> サーバー選択は本人の操作。DM だけで使うなら最小限のサーバーで良い。過剰な権限は付けない。</p>
+    </section>
+    <section class="step" id="step-6">
+      <div class="step-head"><span class="num">STEP 6</span><h3>Claude Code に discord プラグインを導入</h3></div>
+      <p class="action">/plugin install discord@claude-plugins-official  →  /reload-plugins</p>
+      <p class="detail">Claude Code のセッション内で `/plugin install discord@claude-plugins-official` を実行。『marketplace に見つからない』と出たら `/plugin marketplace update claude-plugins-official`（未追加なら `/plugin marketplace add anthropics/claude-plugins-official`）で更新して再実行。導入後 `/reload-plugins` で configure コマンドを有効化する。</p>
+      <p class="note"><b>メモ:</b> スラッシュコマンドはユーザーがセッション内でタイプする（外部から自動実行はできない）。</p>
+    </section>
+    <section class="step" id="step-7">
+      <div class="step-head"><span class="num">STEP 7</span><h3>Bot トークンを登録する</h3></div>
+      <p class="action">/discord:configure &lt;手順3のトークン&gt;</p>
+      <p class="detail">`/discord:configure &lt;token&gt;` を実行するとトークンが `~/.claude/channels/discord/.env` に保存される。シェル環境変数 `DISCORD_BOT_TOKEN` を起動前に設定しておく方法でも良い。</p>
+      <p class="note"><b>メモ:</b> ★トークンはこの1コマンドの引数としてのみ扱う。履歴に残したくない場合は環境変数方式を検討。</p>
+    </section>
+    <section class="step" id="step-8">
+      <div class="step-head"><span class="num">STEP 8</span><h3>--channels フラグ付きで Claude Code を再起動</h3></div>
+      <p class="action">claude --channels plugin:discord@claude-plugins-official</p>
+      <p class="detail">一度 Claude Code を終了し、ターミナルで上記コマンドで起動し直す。これで discord プラグインが接続され、Bot がメッセージを受信・返信できるようになる。イベントは『このセッションが開いている間だけ』届くので、常時使うならバックグラウンドプロセスや常設ターミナルで起動しておく。</p>
+      <p class="note"><b>メモ:</b> --channels はリサーチプレビューのため `claude --help` には出ないが v2.1.80+ で有効。複数チャネルはスペース区切りで渡せる。</p>
+    </section>
+    <section class="step" id="step-9">
+      <div class="step-head"><span class="num">STEP 9</span><h3>アカウントをペアリングして allowlist で固める</h3></div>
+      <p class="action">Bot に DM → 返ってきたコードで /discord:access pair &lt;code&gt; → /discord:access policy allowlist</p>
+      <p class="detail">Discord で作成した Bot に DM を送ると、Bot がペアリングコードを返信する。Claude Code 側で `/discord:access pair &lt;code&gt;` を実行して自分の送信者IDを許可リストに登録。続けて `/discord:access policy allowlist` を実行し、許可した自分以外からのメッセージを弾く。</p>
+      <p class="note"><b>メモ:</b> ★重要: allowlist を必ず設定する。チャネル経由で返信できる相手は、権限プロンプトの遠隔承認（tool 実行の許可/拒否）もできてしまうため、信頼する自分だけに限定する。Bot が返信しない場合は手順8で --channels 付き起動できているか確認。</p>
+    </section>
+    <section class="step" id="step-10">
+      <div class="step-head"><span class="num">STEP 10</span><h3>動作確認</h3></div>
+      <p class="action">Discord の DM で Bot に「今の作業ディレクトリは？」等と送る</p>
+      <p class="detail">ペアリング済みの Discord DM から Bot にメッセージを送ると、`&lt;channel source=&quot;discord&quot;&gt;` イベントとして開いている Claude Code セッションに届く。Claude が処理して discord の reply ツールで返信し、その結果が Discord 側に表示される（ターミナルには受信メッセージと『sent』の確認が出るが、返信本文はターミナルには出ない）。</p>
+      <p class="note"><b>メモ:</b> 完了の目安: Discord DM に Claude からの返信が返ってくれば接続成功。留守中の無人運用で権限プロンプトを飛ばしたい場合のみ、信頼できる環境に限り --dangerously-skip-permissions を検討（非推奨・自己責任）。</p>
+    </section>
+    <footer class="doc">
+      この手順書は browser-runbook スキルで生成されました。各ステップの操作と結果スクリーンショットに沿って再現できます。
+    </footer>
+  </div>
+</body>
+</html>
