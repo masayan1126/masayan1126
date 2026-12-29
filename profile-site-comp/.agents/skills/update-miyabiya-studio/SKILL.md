@@ -45,7 +45,7 @@ description: Miyabiya Studioのサイト更新、デザイン、情報設計、�
 
 ## 文言を短く、具体的にする
 
-- [write-readable-content-for-web](/Users/masayan/.claude/skills/write-readable-content-for-web/SKILL.md)を文章の正本として使う。
+- 文章の共通ルール（`~/.agents/WRITING.md`）を正本として使う。
 - 「一緒に取り組めることがあれば」のような曖昧な呼びかけを避け、活動・実績・操作を具体的に書く。
 - 活動や実績の箇条書きは、意味が保てる範囲で体言止めなどを使い、短くする。全ての説明文を機械的に体言止めにしない。
 - 不要な補足を省き、判断に必要な対象・条件は残す。数値の根拠は元データや記録に保持し、画面へ長い説明を追加しない。
