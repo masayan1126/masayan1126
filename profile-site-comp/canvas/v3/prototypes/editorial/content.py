@@ -196,21 +196,28 @@ def home():
         ('talk', '登壇・社内勉強会'),
         ('ai', 'AI活用支援'),
     ]
-    pr_videos = [
-        ('BgmH8LxzHV0', 'Notta Memo Pro ブラックフライデーのPR動画'),
-        ('FsA8gaup0w4', 'Notta 株式会社様の Notta Memo ProのPR動画'),
-    ]
-    def video_card(video_id, title):
-        return f'''<a class="pr-video-card pr-video-plain" href="https://youtu.be/{video_id}" target="_blank" rel="noopener noreferrer" aria-label="{escape(title, quote=True)}をYouTubeで見る（新しいタブ）">
+    def pr_work(title, video_id, short_id=None):
+        name = escape(title)
+        label = '本編' if short_id else 'YouTubeで見る'
+        main = f'''<a class="pr-video-card pr-video-plain" href="https://youtu.be/{video_id}" target="_blank" rel="noopener noreferrer" aria-label="{name}{'の本編' if short_id else ''}をYouTubeで見る（新しいタブ）">
 <img src="/thumb-{video_id}.webp" width="640" height="360" alt="" loading="lazy">
-<span class="pr-video-copy"><strong class="pr-video-title">{escape(title).replace('PR動画', '<span class="pr-video-kind">PR動画</span>')}</strong><span class="pr-video-action">YouTubeで見る <span aria-hidden="true">→</span></span></span></a>'''
+<span class="pr-video-copy"><strong class="pr-video-title">{name.replace('PR動画', '<span class="pr-video-kind">PR動画</span>')}</strong><span class="pr-video-action">{label} <span aria-hidden="true">→</span></span></span></a>'''
+        if not short_id:
+            return main
+        return f'''<div class="pr-video-pair" role="group" aria-label="{name}">{main}
+<a class="pr-video-card pr-video-plain pr-video-short" href="https://www.youtube.com/shorts/{short_id}" target="_blank" rel="noopener noreferrer" aria-label="{name}のショート動画をYouTubeで見る（新しいタブ）">
+<img src="/thumb-{short_id}.webp" width="360" height="640" alt="" loading="lazy">
+<span class="pr-video-action">ショート <span aria-hidden="true">→</span></span></a></div>'''
     anchors = {'ai': 'ai-adoption', 'pr': 'product-pr', 'talk': 'speaking', 'activity': 'activities', 'development': 'personal-development', 'video': 'video-editing'}
     renderers = {'ai': ai_support, 'talk': talk_previews, 'activity': technical_activities, 'development': personal_projects, 'video': ai_video_editing}
     def entry_content(category, title):
         heading = f'<h2 class="activity-title-with-icon">{lucide_icon(activity_icons[category], "activity-title-icon")}<span>{title}</span></h2>'
         if category == 'pr':
             action = '<a class="pr-estimate-link" href="/pricing/" aria-label="PR動画の料金を見積もる">' + lucide_icon('calculator', 'pr-estimate-icon') + '<span>料金を見積もる</span><span class="arrow" aria-hidden="true">→</span></a>'
-            videos = ''.join(video_card(video_id, name) for video_id, name in pr_videos)
+            videos = (
+                pr_work('Notta Memo Pro ブラックフライデー企画', 'BgmH8LxzHV0', short_id='yhDhZ1NDX5o')
+                + pr_work('Notta 株式会社様の Notta Memo ProのPR動画', 'FsA8gaup0w4')
+            )
             return '<div class="pr-section-header">' + heading + action + '</div><div class="pr-video-list">' + videos + '</div>'
         return heading + renderers[category]()
     rows = ''.join(
