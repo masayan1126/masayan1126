@@ -12,5 +12,4 @@ AI活用・開発自動化の実践チュートリアル動画を制作・公開
 
 - [overview.md](overview.md) — プロジェクト概要・目標・現状
 - [workflow.md](workflow.md) — 自動化フロー手順の詳細
-- [tasks.md](tasks.md) — タスク管理（content-planner による自動生成）
 - [docs/](docs/) — Draw.io 元データ・フロー図画像

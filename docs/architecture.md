@@ -10,7 +10,6 @@ graph TB
         daily["daily/ - 自動化ハブ"]
         ideabox["idea-box/ - アイデア管理"]
         youtube["content/youtube/ - 動画制作"]
-        techblog["content/tech-blog/ - テックブログ"]
         life["life/goal/ - 目標管理"]
         dev["dev/ - 開発プロジェクト"]
         m1126["masayan1126/ - ワークフロー管理"]
@@ -31,9 +30,8 @@ graph TB
     end
 
     subgraph skills["Claude Code Skills"]
-        planner["youtube-content-planner"]
         deeptechinit["deep-tech-init"]
-        uploadyt["upload-youtube"]
+        uploadyt["upload-video-to-youtube"]
         calsync["calendar-sync"]
         weeklydeep["weekly-deep-read"]
         planning["planning-session 計画中"]
@@ -74,7 +72,6 @@ graph TB
     ideabox --> autolabel
     ideabox --> buildsite
 
-    youtube --> planner
     youtube --> deeptechinit
     youtube --> uploadyt
     uploadyt -->|OAuth| ytapi
@@ -86,7 +83,6 @@ graph TB
     claudechrome -->|ブラウザ操作| ga4
     claudechrome -->|ブラウザ操作| adsense
 
-    claudecode --> planner
     claudecode --> calsync
     claudecode --> planning
     claudecode --> weeklydeep
@@ -97,13 +93,11 @@ graph TB
     weeklydeep -->|Gmail API| gmail
     claudechrome -->|ブラウザ操作| notebooklm
 
-    ideabox -.->|アイデア昇格| planner
-    planner -.->|roadmap出力| calsync
 
     classDef planned fill:#fff3cd,stroke:#ffc107,color:#000
     classDef active fill:#d4edda,stroke:#28a745,color:#000
     class digest,ytanalytics,planning planned
-    class morning,discordnotify,weekly,billing,autolabel,buildsite,planner,deeptechinit,uploadyt,calsync,weeklydeep active
+    class morning,discordnotify,weekly,billing,autolabel,buildsite,deeptechinit,uploadyt,calsync,weeklydeep active
 ```
 
 ## 2. 自動化タイムライン
@@ -179,7 +173,7 @@ flowchart LR
         gemini["Geminiタブ×4 自動起動\n（サムネイル生成用）"]
         record["Screen Studio 撮影編集"]
         transcript["文字起こし メタデータ生成"]
-        upload["upload-youtube"]
+        upload["upload-video-to-youtube"]
         published["backlog.md published"]
         gcal -->|当日実行| init
         init --> gemini

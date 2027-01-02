@@ -20,7 +20,7 @@
 
 ## 関連リポジトリ
 
-- [content/tech-blog/](https://github.com/masayan1126/content) — ブログ記事管理
+- なし（記事の原稿を置いていた `tech-blog` リポジトリは、運営の終了に伴い2027-01-01に削除した）
 
 ## 関連スキル
 
