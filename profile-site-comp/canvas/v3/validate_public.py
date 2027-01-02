@@ -113,7 +113,16 @@ def validate(site=ROOT / 'site'):
     assert not tool.select('#paceStart, #shortfall')
     assert tool.select_one('.monetization-nav a[aria-current="page"]')['href'] == '/youtube-monetization/'
     assert tool.select_one('script[src^="/youtube-monetization."][type="module"]')
-    assert docs[''].select_one('.pr-video-plain')
+    portfolio = docs[''].select_one('#product-pr')
+    assert portfolio.select_one('a.pr-estimate-link[href="/pricing/"]')
+    assert portfolio.select_one('a[href="https://youtu.be/FsA8gaup0w4"]')
+    campaign = portfolio.select_one('.pr-video-pair')
+    for url, size in [('https://youtu.be/BgmH8LxzHV0', (640, 360)),
+                      ('https://www.youtube.com/shorts/yhDhZ1NDX5o', (360, 640))]:
+        image = campaign.select_one(f'a[href="{url}"] img')
+        assert image['src'] == f'/thumb-{url.rsplit("/", 1)[1]}.webp', url
+        with Image.open(site / image['src'].lstrip('/')) as thumbnail:
+            assert thumbnail.size == size == (int(image['width']), int(image['height'])), url
     assert len(docs[''].select('.talk-preview')) == 2
     assert [node['data-category'] for node in docs[''].select('.a-entry')] == ['activity', 'pr', 'development', 'video', 'talk', 'ai']
     assert 'https://studio.msyn.me/api/contact' in str(docs['contact'])
